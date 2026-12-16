@@ -6,9 +6,11 @@ import { parseWithZod } from "@conform-to/zod/v4";
 import { sizesSchema } from "~/features/sizes/view-all/schemas";
 import { SizeForm } from "~/features/sizes/view-all/size-form";
 import { persistSizes } from "~/features/sizes/view-all/persist-sizes";
-import { redirect } from "react-router";
-import { Notifications } from "~/utils/notifications";
-import { requestNotification } from "~/utils/notifications/request-notification";
+import { data, redirect } from "react-router";
+import { requestNotification2 } from "~/utils/notifications/request-notification2";
+import { commitSession, getSession } from "~/utils/sessions.server";
+import { Notifications2 } from "~/utils/notifications/components/notifications2";
+import { getNotification } from "~/utils/notifications/get-notification";
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
@@ -30,20 +32,35 @@ export const action = async ({ request }: Route.ActionArgs) => {
 
     await persistSizes(sizes);
 
-    const searchParams = requestNotification({
+    const notification = await requestNotification2({
       id: "sizes.storageSuccess",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
 
-    return redirect(`/sizes?${searchParams.toString()}`);
+    return redirect("/sizes", {
+      headers: {
+        "Set-Cookie": notification,
+      },
+    });
   }
 };
 
-export const loader = async () => {
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const session = await getSession(request.headers.get("Cookie"));
+  const notification = await getNotification(session);
+
   const sizes = await prisma.size.findMany({
     select: { description: true, id: true, name: true },
   });
-  return { sizes };
+
+  return data(
+    { notification, sizes },
+    {
+      headers: {
+        "Set-Cookie": await commitSession(session),
+      },
+    },
+  );
 };
 
 export default function Sizes({
@@ -65,7 +82,7 @@ export default function Sizes({
         <PageTitle>Sizes</PageTitle>
         <PageIntro>Manage the sizes of your pizzas.</PageIntro>
       </PageHeader>
-      <Notifications />
+      <Notifications2 />
       <SizeForm formConfig={formConfig} />
     </Page>
   );
