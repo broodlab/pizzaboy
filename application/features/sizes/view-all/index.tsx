@@ -7,10 +7,10 @@ import { sizesSchema } from "~/features/sizes/view-all/schemas";
 import { SizeForm } from "~/features/sizes/view-all/size-form";
 import { persistSizes } from "~/features/sizes/view-all/persist-sizes";
 import { data, redirect } from "react-router";
-import { requestNotification2 } from "~/utils/notifications/request-notification2";
 import { commitSession, getSession } from "~/utils/sessions.server";
 import { Notifications2 } from "~/utils/notifications/components/notifications2";
-import { getNotification } from "~/utils/notifications/get-notification";
+import { storeNotificationInSession } from "~/utils/notifications/store-notification-in-session";
+import type { RawNotification } from "~/utils/notifications/types";
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
@@ -32,14 +32,12 @@ export const action = async ({ request }: Route.ActionArgs) => {
 
     await persistSizes(sizes);
 
-    const notification = await requestNotification2({
-      id: "sizes.storageSuccess",
-      request,
-    });
-
     return redirect("/sizes", {
       headers: {
-        "Set-Cookie": notification,
+        "Set-Cookie": await storeNotificationInSession({
+          id: "sizes.storageSuccess",
+          request,
+        }),
       },
     });
   }
@@ -47,14 +45,16 @@ export const action = async ({ request }: Route.ActionArgs) => {
 
 export const loader = async ({ request }: Route.LoaderArgs) => {
   const session = await getSession(request.headers.get("Cookie"));
-  const notification = await getNotification(session);
+  const rawNotification: RawNotification = {
+    rawNotification: session.get("notification"),
+  };
 
   const sizes = await prisma.size.findMany({
     select: { description: true, id: true, name: true },
   });
 
   return data(
-    { notification, sizes },
+    { ...rawNotification, sizes },
     {
       headers: {
         "Set-Cookie": await commitSession(session),

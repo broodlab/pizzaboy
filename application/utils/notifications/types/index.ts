@@ -17,3 +17,7 @@ export type Notification = {
   parameters?: Record<string, string>;
   requestId: string;
 };
+
+export type RawNotification = {
+  rawNotification?: string;
+};

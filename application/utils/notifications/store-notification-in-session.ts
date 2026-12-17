@@ -1,6 +1,7 @@
 import { commitSession, getSession } from "~/utils/sessions.server";
+import type { Notification } from "~/utils/notifications/types";
 
-export const requestNotification2 = async ({
+export const storeNotificationInSession = async ({
   id,
   parameters,
   request,
@@ -10,10 +11,13 @@ export const requestNotification2 = async ({
   request: Request;
 }) => {
   const session = await getSession(request.headers.get("Cookie"));
+  const notification: Notification = {
+    id,
+    parameters,
+    requestId: crypto.randomUUID(),
+  };
 
-  session.flash("id", id);
-  session.flash("parameters", JSON.stringify(parameters));
-  session.flash("requestId", crypto.randomUUID());
+  session.flash("notification", JSON.stringify(notification));
 
   return commitSession(session);
 };
