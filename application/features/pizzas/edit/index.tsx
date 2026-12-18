@@ -3,11 +3,11 @@ import { useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
 import prisma from "~/utils/prisma.server";
 import { data, redirect } from "react-router";
-import { requestEntityNotFoundNotification } from "~/utils/notifications";
+import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
 import { PizzaForm } from "~/features/pizzas/common/components/pizza-form";
 import type { EntityData } from "~/types/entities";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
-import { requestEditionSuccessNotification } from "~/utils/notifications";
+import { storeEditionSuccessNotificationInSession } from "~/utils/notifications/store-edition-success-notification-in-session.server";
 import { pizzaSchema } from "~/features/pizzas/common/schemas";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
@@ -17,11 +17,13 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   });
 
   if (pizza === null) {
-    const searchParams = requestEntityNotFoundNotification({
+    const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
       entity: "pizza",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/pizzas?${searchParams.toString()}`);
+    return redirect("/pizzas", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 
   const formData = await request.formData();
@@ -53,13 +55,15 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
       where: { id },
     });
 
-    const searchParams = requestEditionSuccessNotification({
+    const cookieHeaderValue = await storeEditionSuccessNotificationInSession({
       editionPath: `/pizzas/${id}/edit/`,
       entity: "pizza",
       name,
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/pizzas?${searchParams.toString()}`);
+    return redirect("/pizzas", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 };
 

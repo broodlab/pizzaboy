@@ -1,3 +1,4 @@
+.env.development
 .idea
 /.react-router/
 /build/

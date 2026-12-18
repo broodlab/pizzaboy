@@ -1,8 +1,11 @@
-import { useSearchParams } from "react-router";
-import { useMemo } from "react";
+import { useLoaderData } from "react-router";
 import { z } from "zod";
-import type { Notification } from "~/utils/notifications/types";
 import { jsonCodec } from "~/utils/json-codec";
+import type {
+  Notification,
+  RawNotification,
+} from "~/utils/notifications/types";
+import { useMemo } from "react";
 
 const notificationSchema = z.object({
   id: z.string(),
@@ -13,11 +16,10 @@ const notificationSchema = z.object({
 const notificationJsonCodec = jsonCodec(notificationSchema);
 
 export const useNotification = (): null | Notification => {
-  const [searchParams] = useSearchParams();
-  const rawNotification = searchParams.get("n");
+  const { rawNotification } = useLoaderData<RawNotification>();
 
   return useMemo(() => {
-    if (rawNotification === null) {
+    if (rawNotification === undefined) {
       return null;
     }
 
@@ -25,9 +27,7 @@ export const useNotification = (): null | Notification => {
     try {
       notification = notificationJsonCodec.decode(rawNotification);
     } catch {
-      throw new Error(
-        "The notification query parameter value has an invalid format.",
-      );
+      throw new Error("The notification session value has an invalid format.");
     }
 
     return notification;

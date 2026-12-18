@@ -2,12 +2,11 @@ import type { Route } from "./+types";
 import { getFormProps, getInputProps, useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
 import { z } from "zod/v4";
-import { Form, Link, redirect } from "react-router";
+import { Form, Link, redirect, useSearchParams } from "react-router";
 import { Input } from "~/components/input";
 import { Button } from "~/components/button";
 import { backNavigationIntent } from "~/types";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/card";
-import { useNotificationlessSearchParams } from "~/utils/notifications";
 import {
   Field,
   FieldError,
@@ -42,7 +41,7 @@ export const action = async ({ request }: Route.ActionArgs) => {
 };
 
 export default function FilterPizzas({ actionData }: Route.ComponentProps) {
-  const [searchParams] = useNotificationlessSearchParams();
+  const [searchParams] = useSearchParams();
   const [form, fields] = useForm({
     defaultValue: {
       name: searchParams.get("name"),

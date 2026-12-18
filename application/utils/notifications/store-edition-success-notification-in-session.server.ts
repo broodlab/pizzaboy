@@ -1,23 +1,23 @@
-import { requestNotification } from "~/utils/notifications/request-notification";
+import { storeNotificationInSession } from "~/utils/notifications/store-notification-in-session.server";
 import type { Entity } from "~/types/entities";
 
-export const requestEditionSuccessNotification = ({
+export const storeEditionSuccessNotificationInSession = ({
   editionPath,
   entity,
   name,
-  searchParams,
+  request,
 }: {
   editionPath: string;
   entity: Entity;
   name: string;
-  searchParams?: URLSearchParams;
+  request: Request;
 }) =>
-  requestNotification({
+  storeNotificationInSession({
     id: "editionSuccess",
     parameters: {
       editionPath,
       entity,
       name,
     },
-    searchParams,
+    request,
   });

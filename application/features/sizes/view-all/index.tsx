@@ -6,9 +6,11 @@ import { parseWithZod } from "@conform-to/zod/v4";
 import { sizesSchema } from "~/features/sizes/view-all/schemas";
 import { SizeForm } from "~/features/sizes/view-all/size-form";
 import { persistSizes } from "~/features/sizes/view-all/persist-sizes";
-import { redirect } from "react-router";
-import { Notifications } from "~/utils/notifications";
-import { requestNotification } from "~/utils/notifications/request-notification";
+import { data, redirect } from "react-router";
+import { commitSession, getSession } from "~/utils/sessions.server";
+import { Notifications } from "~/utils/notifications/components/notifications";
+import { storeNotificationInSession } from "~/utils/notifications/store-notification-in-session.server";
+import type { RawNotification } from "~/utils/notifications/types";
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
@@ -30,20 +32,35 @@ export const action = async ({ request }: Route.ActionArgs) => {
 
     await persistSizes(sizes);
 
-    const searchParams = requestNotification({
-      id: "sizes.storageSuccess",
-      searchParams: new URL(request.url).searchParams,
+    return redirect("/sizes", {
+      headers: {
+        "Set-Cookie": await storeNotificationInSession({
+          id: "sizes.storageSuccess",
+          request,
+        }),
+      },
     });
-
-    return redirect(`/sizes?${searchParams.toString()}`);
   }
 };
 
-export const loader = async () => {
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const session = await getSession(request.headers.get("Cookie"));
+  const rawNotification: RawNotification = {
+    rawNotification: session.get("notification"),
+  };
+
   const sizes = await prisma.size.findMany({
     select: { description: true, id: true, name: true },
   });
-  return { sizes };
+
+  return data(
+    { ...rawNotification, sizes },
+    {
+      headers: {
+        "Set-Cookie": await commitSession(session),
+      },
+    },
+  );
 };
 
 export default function Sizes({

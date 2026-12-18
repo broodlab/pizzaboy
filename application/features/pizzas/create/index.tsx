@@ -5,7 +5,7 @@ import { parseWithZod } from "@conform-to/zod/v4";
 import { PizzaForm } from "~/features/pizzas/common/components/pizza-form";
 import type { Route } from "./+types";
 import prisma from "~/utils/prisma.server";
-import { requestCreationSuccessNotification } from "~/utils/notifications";
+import { storeCreationSuccessNotificationInSession } from "~/utils/notifications/store-creation-success-notification-in-session.server";
 import { pizzaSchema } from "~/features/pizzas/common/schemas";
 
 export const action = async ({ request }: Route.ActionArgs) => {
@@ -41,13 +41,15 @@ export const action = async ({ request }: Route.ActionArgs) => {
       },
     });
 
-    const searchParams = requestCreationSuccessNotification({
+    const cookieHeaderValue = await storeCreationSuccessNotificationInSession({
       editionPath: `/pizzas/${id}/edit/`,
       entity: "pizza",
       name,
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/pizzas?${searchParams.toString()}`);
+    return redirect("/pizzas", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 };
 
