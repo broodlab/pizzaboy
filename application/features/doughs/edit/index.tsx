@@ -7,10 +7,8 @@ import { doughSchema } from "~/features/doughs/common/schemas";
 import { DoughForm } from "~/features/doughs/common/components/dough-form";
 import type { EntityData } from "~/types/entities";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
-import {
-  requestEditionSuccessNotification,
-  requestEntityNotFoundNotification,
-} from "~/utils/notifications";
+import { storeEditionSuccessNotificationInSession } from "~/utils/notifications/store-edition-success-notification-in-session.server";
+import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   const dough = await prisma.dough.findFirst({
@@ -19,11 +17,13 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   });
 
   if (dough === null) {
-    const searchParams = requestEntityNotFoundNotification({
+    const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
       entity: "dough",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/doughs?${searchParams.toString()}`);
+    return redirect("/doughs", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 
   const formData = await request.formData();
@@ -55,13 +55,15 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
       where: { id },
     });
 
-    const searchParams = requestEditionSuccessNotification({
+    const cookieHeaderValue = await storeEditionSuccessNotificationInSession({
       editionPath: `/doughs/${id}/edit/`,
       entity: "dough",
       name,
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/doughs?${searchParams.toString()}`);
+    return redirect("/doughs", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 };
 

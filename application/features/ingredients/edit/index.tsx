@@ -9,10 +9,8 @@ import {
 } from "~/features/ingredients/common/schemas";
 import { IngredientForm } from "~/features/ingredients/common/components/ingredient-form";
 import type { EntityData } from "~/types/entities";
-import {
-  requestEditionSuccessNotification,
-  requestEntityNotFoundNotification,
-} from "~/utils/notifications";
+import { storeEditionSuccessNotificationInSession } from "~/utils/notifications/store-edition-success-notification-in-session.server";
+import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
@@ -22,11 +20,13 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   });
 
   if (ingredient === null) {
-    const searchParams = requestEntityNotFoundNotification({
+    const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
       entity: "ingredient",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/ingredients?${searchParams.toString()}`);
+    return redirect("/ingredients", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 
   const formData = await request.formData();
@@ -68,13 +68,15 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
       },
     });
 
-    const searchParams = requestEditionSuccessNotification({
+    const cookieHeaderValue = await storeEditionSuccessNotificationInSession({
       editionPath: `/ingredients/${id}/edit/`,
       entity: "ingredient",
       name,
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/ingredients?${searchParams.toString()}`);
+    return redirect("/ingredients", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 };
 

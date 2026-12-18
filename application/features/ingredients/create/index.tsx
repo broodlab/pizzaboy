@@ -9,7 +9,7 @@ import {
   ingredientSchema,
 } from "~/features/ingredients/common/schemas";
 import { IngredientForm } from "~/features/ingredients/common/components/ingredient-form";
-import { requestCreationSuccessNotification } from "~/utils/notifications";
+import { storeCreationSuccessNotificationInSession } from "~/utils/notifications/store-creation-success-notification-in-session.server";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 
 export const action = async ({ request }: Route.ActionArgs) => {
@@ -46,13 +46,15 @@ export const action = async ({ request }: Route.ActionArgs) => {
       },
     });
 
-    const searchParams = requestCreationSuccessNotification({
+    const cookieHeaderValue = await storeCreationSuccessNotificationInSession({
       editionPath: `/ingredients/${id}/edit/`,
       entity: "ingredient",
       name,
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/ingredients?${searchParams.toString()}`);
+    return redirect("/ingredients", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 };
 

@@ -2,8 +2,8 @@ import { type FC, useEffect, useRef } from "react";
 import { useScripting } from "~/hooks/use-scripting";
 import { useAlertVisibility } from "~/utils/notifications/hooks/use-alert-visibility";
 import { useNotificationFactories } from "~/utils/notifications/hooks/use-notification-factories";
-import { useNotification } from "~/utils/notifications/hooks/use-notification";
 import type { Notification } from "~/utils/notifications/types";
+import { useNotification } from "~/utils/notifications/hooks/use-notification";
 
 export const Notifications: FC = () => {
   const notification = useNotification();

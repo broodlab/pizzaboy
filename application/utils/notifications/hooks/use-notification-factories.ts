@@ -2,11 +2,10 @@ import { useMemo } from "react";
 import { alertFactories } from "~/utils/notifications/factories/alert-factories";
 import { toastFactories } from "~/utils/notifications/factories/toast-factories";
 import type { Notification } from "~/utils/notifications/types";
-import { useNavigate } from "react-router";
-import { useNotificationlessSearchParams } from "~/utils/notifications";
+import { useNavigate, useSearchParams } from "react-router";
 
 export const useNotificationFactories = (notification: Notification) => {
-  const [searchParams] = useNotificationlessSearchParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   return useMemo(() => {

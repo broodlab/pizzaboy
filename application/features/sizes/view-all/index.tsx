@@ -8,8 +8,8 @@ import { SizeForm } from "~/features/sizes/view-all/size-form";
 import { persistSizes } from "~/features/sizes/view-all/persist-sizes";
 import { data, redirect } from "react-router";
 import { commitSession, getSession } from "~/utils/sessions.server";
-import { Notifications2 } from "~/utils/notifications/components/notifications2";
-import { storeNotificationInSession } from "~/utils/notifications/store-notification-in-session";
+import { Notifications } from "~/utils/notifications/components/notifications";
+import { storeNotificationInSession } from "~/utils/notifications/store-notification-in-session.server";
 import type { RawNotification } from "~/utils/notifications/types";
 
 export const action = async ({ request }: Route.ActionArgs) => {
@@ -82,7 +82,7 @@ export default function Sizes({
         <PageTitle>Sizes</PageTitle>
         <PageIntro>Manage the sizes of your pizzas.</PageIntro>
       </PageHeader>
-      <Notifications2 />
+      <Notifications />
       <SizeForm formConfig={formConfig} />
     </Page>
   );

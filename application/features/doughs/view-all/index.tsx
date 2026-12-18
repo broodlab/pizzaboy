@@ -1,13 +1,20 @@
 import prisma from "~/utils/prisma.server";
 import type { Route } from "./+types";
-import { Form, Link, Outlet, redirect, useLocation } from "react-router";
-import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 import {
-  Notifications,
-  requestDeletionSuccessNotification,
-  requestEntityNotFoundNotification,
-  useNotificationlessSearchParams,
-} from "~/utils/notifications";
+  data,
+  Form,
+  Link,
+  Outlet,
+  redirect,
+  useLocation,
+  useSearchParams,
+} from "react-router";
+import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
+import { Notifications } from "~/utils/notifications";
+import { storeDeletionSuccessNotificationInSession } from "~/utils/notifications/store-deletion-success-notification-in-session.server";
+import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
+import { commitSession, getSession } from "~/utils/sessions.server";
+import type { RawNotification } from "~/utils/notifications/types";
 import { Actions } from "~/components/actions";
 import { Button } from "~/components/button";
 import {
@@ -51,26 +58,34 @@ export const action = async ({ request }: Route.ActionArgs) => {
   });
 
   if (dough === null) {
-    const searchParams = requestEntityNotFoundNotification({
+    const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
       entity: "dough",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/doughs?${searchParams.toString()}`);
+    return redirect("/doughs", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 
   await prisma.dough.delete({
     where: { id },
   });
 
-  const searchParams = requestDeletionSuccessNotification({
+  const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
     entity: "dough",
     name: dough.name,
-    searchParams: new URL(request.url).searchParams,
+    request,
   });
-  return redirect(`/doughs?${searchParams.toString()}`);
+  return redirect("/doughs", {
+    headers: { "Set-Cookie": cookieHeaderValue },
+  });
 };
 
-export const loader = ({ request }: Route.ActionArgs) => {
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const session = await getSession(request.headers.get("Cookie"));
+  const rawNotification: RawNotification = {
+    rawNotification: session.get("notification"),
+  };
   const searchParams = new URLSearchParams(new URL(request.url).search);
 
   let name: undefined | string;
@@ -78,7 +93,7 @@ export const loader = ({ request }: Route.ActionArgs) => {
     name = searchParams.get("name") as string;
   }
 
-  return prisma.dough.findMany({
+  const doughs = await prisma.dough.findMany({
     select: { id: true, name: true, orderItems: { select: { id: true } } },
     where: {
       name: {
@@ -86,12 +101,19 @@ export const loader = ({ request }: Route.ActionArgs) => {
       },
     },
   });
+
+  return data(
+    { ...rawNotification, doughs },
+    { headers: { "Set-Cookie": await commitSession(session) } },
+  );
 };
 
-export default function Doughs({ loaderData }: Route.ComponentProps) {
+export default function Doughs({
+  loaderData: { doughs },
+}: Route.ComponentProps) {
   const location = useLocation();
   const visibleFilterForm = location.pathname.includes("/filter");
-  const [searchParams] = useNotificationlessSearchParams();
+  const [searchParams] = useSearchParams();
 
   return (
     <Page>
@@ -149,7 +171,7 @@ export default function Doughs({ loaderData }: Route.ComponentProps) {
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
-              {loaderData.length === 0 && (
+              {doughs.length === 0 && (
                 <TableBody>
                   <TableRow>
                     <TableCell colSpan={3}>
@@ -161,9 +183,9 @@ export default function Doughs({ loaderData }: Route.ComponentProps) {
                   </TableRow>
                 </TableBody>
               )}
-              {loaderData.length > 0 && (
+              {doughs.length > 0 && (
                 <TableBody>
-                  {loaderData.map(({ id, name, orderItems }) => (
+                  {doughs.map(({ id, name, orderItems }) => (
                     <TableRow key={id}>
                       <TableCell className="block max-w-50 truncate text-lg font-semibold max-[768px]:max-w-140 max-[750px]:max-w-130 max-[700px]:max-w-120 max-[650px]:max-w-110 max-[600px]:max-w-100 max-[550px]:max-w-90 max-[500px]:max-w-80 max-[450px]:max-w-70 max-[400px]:max-w-60 max-[350px]:max-w-50 max-[300px]:max-w-40 md:table-cell md:max-w-50 md:text-base md:font-normal">
                         <Link
@@ -206,7 +228,7 @@ const ActionLinks: FC<{ deletable: boolean; id: string; name: string }> = ({
   name,
 }) => {
   const isScripting = useScripting();
-  const [searchParams] = useNotificationlessSearchParams();
+  const [searchParams] = useSearchParams();
 
   let DeleteAction = () => (
     <DeleteIcon

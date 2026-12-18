@@ -1,6 +1,14 @@
 import type { Route } from "./+types";
 import prisma from "~/utils/prisma.server";
-import { Form, Link, Outlet, redirect, useLocation } from "react-router";
+import {
+  data,
+  Form,
+  Link,
+  Outlet,
+  redirect,
+  useLocation,
+  useSearchParams,
+} from "react-router";
 import {
   FunnelPlus as FilterIcon,
   FunnelX as ClearFilterIcon,
@@ -22,12 +30,11 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/table";
-import {
-  Notifications,
-  requestDeletionSuccessNotification,
-  requestEntityNotFoundNotification,
-  useNotificationlessSearchParams,
-} from "~/utils/notifications";
+import { Notifications } from "~/utils/notifications";
+import { storeDeletionSuccessNotificationInSession } from "~/utils/notifications/store-deletion-success-notification-in-session.server";
+import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
+import { commitSession, getSession } from "~/utils/sessions.server";
+import type { RawNotification } from "~/utils/notifications/types";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 import { Card, CardContent } from "~/components/card";
 import {
@@ -53,33 +60,44 @@ export const action = async ({ request }: Route.ActionArgs) => {
   });
 
   if (ingredient === null) {
-    const searchParams = requestEntityNotFoundNotification({
+    const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
       entity: "ingredient",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/ingredients?${searchParams.toString()}`);
+    return redirect("/ingredients", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 
   await prisma.ingredient.delete({
     where: { id },
   });
 
-  const searchParams = requestDeletionSuccessNotification({
+  const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
     entity: "ingredient",
     name: ingredient!.name,
-    searchParams: new URL(request.url).searchParams,
+    request,
   });
-  return redirect(`/ingredients?${searchParams.toString()}`);
+  return redirect("/ingredients", {
+    headers: { "Set-Cookie": cookieHeaderValue },
+  });
 };
 
-export const loader = ({ request }: Route.ActionArgs) => {
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const session = await getSession(request.headers.get("Cookie"));
+  const rawNotification: RawNotification = {
+    rawNotification: session.get("notification"),
+  };
   const searchParams = new URLSearchParams(new URL(request.url).search);
 
   let category: undefined | FoodCategory;
   if (searchParams.has("category")) {
     category = searchParams.get("category") as FoodCategory;
     if (!foodCategories.includes(category)) {
-      return [];
+      return data(
+        { ...rawNotification, ingredients: [] },
+        { headers: { "Set-Cookie": await commitSession(session) } },
+      );
     }
   }
 
@@ -88,7 +106,7 @@ export const loader = ({ request }: Route.ActionArgs) => {
     name = searchParams.get("name") as string;
   }
 
-  return prisma.ingredient.findMany({
+  const ingredients = await prisma.ingredient.findMany({
     select: {
       category: true,
       id: true,
@@ -106,12 +124,19 @@ export const loader = ({ request }: Route.ActionArgs) => {
       },
     },
   });
+
+  return data(
+    { ...rawNotification, ingredients },
+    { headers: { "Set-Cookie": await commitSession(session) } },
+  );
 };
 
-export default function Ingredients({ loaderData }: Route.ComponentProps) {
+export default function Ingredients({
+  loaderData: { ingredients },
+}: Route.ComponentProps) {
   const location = useLocation();
   const visibleFilterForm = location.pathname.includes("/filter");
-  const [searchParams] = useNotificationlessSearchParams();
+  const [searchParams] = useSearchParams();
 
   return (
     <Page>
@@ -170,7 +195,7 @@ export default function Ingredients({ loaderData }: Route.ComponentProps) {
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
-              {loaderData.length === 0 && (
+              {ingredients.length === 0 && (
                 <TableBody>
                   <TableRow>
                     <TableCell colSpan={4}>
@@ -182,9 +207,9 @@ export default function Ingredients({ loaderData }: Route.ComponentProps) {
                   </TableRow>
                 </TableBody>
               )}
-              {loaderData.length > 0 && (
+              {ingredients.length > 0 && (
                 <TableBody>
-                  {loaderData.map(({ category, id, name, recipeItems }) => (
+                  {ingredients.map(({ category, id, name, recipeItems }) => (
                     <TableRow key={id}>
                       <TableCell className="block max-w-50 truncate text-lg font-semibold max-[768px]:max-w-140 max-[750px]:max-w-130 max-[700px]:max-w-120 max-[650px]:max-w-110 max-[600px]:max-w-100 max-[550px]:max-w-90 max-[500px]:max-w-80 max-[450px]:max-w-70 max-[400px]:max-w-60 max-[350px]:max-w-50 max-[300px]:max-w-40 md:table-cell md:max-w-50 md:text-base md:font-normal">
                         <Link
@@ -233,7 +258,7 @@ const ActionLinks: FC<{ deletable: boolean; id: string; name: string }> = ({
   name,
 }) => {
   const isScripting = useScripting();
-  const [searchParams] = useNotificationlessSearchParams();
+  const [searchParams] = useSearchParams();
 
   let DeleteAction = () => (
     <DeleteIcon

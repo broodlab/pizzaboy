@@ -6,7 +6,7 @@ import { doughSchema } from "~/features/doughs/common/schemas";
 import { DoughForm } from "~/features/doughs/common/components/dough-form";
 import type { Route } from "./+types";
 import prisma from "~/utils/prisma.server";
-import { requestCreationSuccessNotification } from "~/utils/notifications";
+import { storeCreationSuccessNotificationInSession } from "~/utils/notifications/store-creation-success-notification-in-session.server";
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
@@ -41,13 +41,15 @@ export const action = async ({ request }: Route.ActionArgs) => {
       },
     });
 
-    const searchParams = requestCreationSuccessNotification({
+    const cookieHeaderValue = await storeCreationSuccessNotificationInSession({
       editionPath: `/doughs/${id}/edit/`,
       entity: "dough",
       name,
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/doughs?${searchParams.toString()}`);
+    return redirect("/doughs", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 };
 

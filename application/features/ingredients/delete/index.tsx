@@ -4,10 +4,8 @@ import prisma from "~/utils/prisma.server";
 import type { EntityData } from "~/types/entities";
 import { Button } from "~/components/button";
 import { backNavigationIntent } from "~/types";
-import {
-  requestDeletionSuccessNotification,
-  requestEntityNotFoundNotification,
-} from "~/utils/notifications";
+import { storeDeletionSuccessNotificationInSession } from "~/utils/notifications/store-deletion-success-notification-in-session.server";
+import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
@@ -17,23 +15,27 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   });
 
   if (ingredient === null) {
-    const searchParams = requestEntityNotFoundNotification({
+    const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
       entity: "ingredient",
-      searchParams: new URL(request.url).searchParams,
+      request,
     });
-    return redirect(`/ingredients?${searchParams.toString()}`);
+    return redirect("/ingredients", {
+      headers: { "Set-Cookie": cookieHeaderValue },
+    });
   }
 
   await prisma.ingredient.delete({
     where: { id },
   });
 
-  const searchParams = requestDeletionSuccessNotification({
+  const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
     entity: "ingredient",
     name: ingredient.name,
-    searchParams: new URL(request.url).searchParams,
+    request,
   });
-  return redirect(`/ingredients?${searchParams.toString()}`);
+  return redirect("/ingredients", {
+    headers: { "Set-Cookie": cookieHeaderValue },
+  });
 };
 
 export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
