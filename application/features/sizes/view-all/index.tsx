@@ -65,10 +65,12 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
 
 export default function Sizes({
   actionData,
-  loaderData,
+  loaderData: { sizes },
 }: Route.ComponentProps) {
   const formConfig = useForm({
-    defaultValue: loaderData,
+    defaultValue: {
+      sizes,
+    },
     lastResult: actionData,
     onValidate: ({ formData }) => {
       return parseWithZod(formData, { schema: sizesSchema });
