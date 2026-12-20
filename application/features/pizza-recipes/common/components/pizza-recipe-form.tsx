@@ -34,15 +34,15 @@ import {
   SearchIcon,
   Trash2 as DeleteIcon,
 } from "lucide-react";
-import { IngredientsCombobox } from "~/features/pizzas/common/components/ingredients-combobox";
-import type { pizzaSchema } from "~/features/pizzas/common/schemas";
+import { IngredientsCombobox } from "~/features/pizza-recipes/common/components/ingredients-combobox";
+import type { pizzaRecipeSchema } from "~/features/pizza-recipes/common/schemas";
 
-type PizzaFormProps = {
-  formConfig: ReturnType<typeof useForm<z.infer<typeof pizzaSchema>>>;
+type PizzaRecipeFormProps = {
+  formConfig: ReturnType<typeof useForm<z.infer<typeof pizzaRecipeSchema>>>;
   ingredients: Array<{ id: string; name: string }>;
 };
 
-export const PizzaForm: FC<PizzaFormProps> = ({
+export const PizzaRecipeForm: FC<PizzaRecipeFormProps> = ({
   formConfig: [form, fields],
   ingredients,
 }) => {
@@ -56,7 +56,7 @@ export const PizzaForm: FC<PizzaFormProps> = ({
           <CardHeader>
             <CardTitle>General Information</CardTitle>
             <CardDescription>
-              Use a unique name for the pizza. A description is optional.
+              Use a unique name for the pizza recipe. A description is optional.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -89,8 +89,8 @@ export const PizzaForm: FC<PizzaFormProps> = ({
           <CardHeader>
             <CardTitle>Ingredients</CardTitle>
             <CardDescription>
-              Assign ingredients to the pizza. You can add as many ingredients
-              as you like.
+              Assign ingredients to the pizza recipe. You can add as many
+              ingredients as you like.
             </CardDescription>
           </CardHeader>
           <CardContent>

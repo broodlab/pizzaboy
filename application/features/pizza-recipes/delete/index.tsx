@@ -9,59 +9,59 @@ import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
-  const pizza = await prisma.pizza.findFirst({
+  const pizzaRecipe = await prisma.pizzaRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (pizza === null) {
+  if (pizzaRecipe === null) {
     const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
-      entity: "pizza",
+      entity: "pizza recipe",
       request,
     });
-    return redirect("/pizzas", {
+    return redirect("/pizza-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
 
-  await prisma.pizza.delete({
+  await prisma.pizzaRecipe.delete({
     where: { id },
   });
 
   const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
-    entity: "pizza",
-    name: pizza.name,
+    entity: "pizza recipe",
+    name: pizzaRecipe.name,
     request,
   });
-  return redirect("/pizzas", {
+  return redirect("/pizza-recipes", {
     headers: { "Set-Cookie": cookieHeaderValue },
   });
 };
 
 export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
-  const pizza = await prisma.pizza.findFirst({
+  const pizzaRecipe = await prisma.pizzaRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (pizza === null) {
-    throw data({ entity: "pizza" } satisfies EntityData, {
+  if (pizzaRecipe === null) {
+    throw data({ entity: "pizza recipe" } satisfies EntityData, {
       status: 404,
     });
   }
 
-  return pizza;
+  return pizzaRecipe;
 };
 
-export default function DeletePizza({
+export default function DeletePizzaRecipe({
   loaderData: { name },
 }: Route.ComponentProps) {
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Delete Pizza</PageTitle>
+        <PageTitle>Delete Pizza Recipe</PageTitle>
         <PageIntro>
-          Are you sure you want to delete pizza{" "}
+          Are you sure you want to delete the pizza recipe{" "}
           <span className="font-bold">{name}</span>? This action cannot be
           undone.
         </PageIntro>
@@ -74,7 +74,7 @@ export default function DeletePizza({
           <Button
             nativeButton={false}
             render={
-              <Link state={{ ...backNavigationIntent }} to="/pizzas">
+              <Link state={{ ...backNavigationIntent }} to="/pizza-recipes">
                 Cancel
               </Link>
             }

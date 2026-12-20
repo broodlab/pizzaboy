@@ -52,31 +52,31 @@ export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
   const id = formData.get("id") as string;
 
-  const pizza = await prisma.pizza.findFirst({
+  const pizzaRecipe = await prisma.pizzaRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (pizza === null) {
+  if (pizzaRecipe === null) {
     const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
-      entity: "pizza",
+      entity: "pizza recipe",
       request,
     });
-    return redirect("/pizzas", {
+    return redirect("/pizza-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
 
-  await prisma.pizza.delete({
+  await prisma.pizzaRecipe.delete({
     where: { id },
   });
 
   const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
-    entity: "pizza",
-    name: pizza!.name,
+    entity: "pizza recipe",
+    name: pizzaRecipe.name,
     request,
   });
-  return redirect("/pizzas", {
+  return redirect("/pizza-recipes", {
     headers: { "Set-Cookie": cookieHeaderValue },
   });
 };
@@ -93,7 +93,7 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
     name = searchParams.get("name") as string;
   }
 
-  const pizzas = await prisma.pizza.findMany({
+  const pizzaRecipes = await prisma.pizzaRecipe.findMany({
     select: { id: true, name: true, orderItems: { select: { id: true } } },
     where: {
       name: {
@@ -103,13 +103,13 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   });
 
   return data(
-    { ...rawNotification, pizzas },
+    { ...rawNotification, pizzaRecipes },
     { headers: { "Set-Cookie": await commitSession(session) } },
   );
 };
 
-export default function Pizzas({
-  loaderData: { pizzas },
+export default function PizzaRecipes({
+  loaderData: { pizzaRecipes },
 }: Route.ComponentProps) {
   const location = useLocation();
   const visibleFilterForm = location.pathname.includes("/filter");
@@ -118,8 +118,8 @@ export default function Pizzas({
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Pizzas</PageTitle>
-        <PageIntro>Search and manage your pizzas.</PageIntro>
+        <PageTitle>Pizza Recipes</PageTitle>
+        <PageIntro>Search and manage your pizza recipes.</PageIntro>
       </PageHeader>
       <div>
         <Notifications />
@@ -140,7 +140,7 @@ export default function Pizzas({
           <Button
             nativeButton={false}
             render={
-              <Link to="/pizzas">
+              <Link to="/pizza-recipes">
                 <ClearFilterIcon /> Clear
               </Link>
             }
@@ -171,21 +171,21 @@ export default function Pizzas({
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
-              {pizzas.length === 0 && (
+              {pizzaRecipes.length === 0 && (
                 <TableBody>
                   <TableRow>
                     <TableCell colSpan={3}>
                       <div className="items-top flex flex-row gap-2">
                         <InfoIcon className="size-5 text-blue-500" />
-                        <span>No pizzas or no matching filter(s).</span>
+                        <span>No pizza recipes or no matching filter(s).</span>
                       </div>
                     </TableCell>
                   </TableRow>
                 </TableBody>
               )}
-              {pizzas.length > 0 && (
+              {pizzaRecipes.length > 0 && (
                 <TableBody>
-                  {pizzas.map(({ id, name, orderItems }) => (
+                  {pizzaRecipes.map(({ id, name, orderItems }) => (
                     <TableRow key={id}>
                       <TableCell className="block max-w-50 truncate text-lg font-semibold max-[768px]:max-w-140 max-[750px]:max-w-130 max-[700px]:max-w-120 max-[650px]:max-w-110 max-[600px]:max-w-100 max-[550px]:max-w-90 max-[500px]:max-w-80 max-[450px]:max-w-70 max-[400px]:max-w-60 max-[350px]:max-w-50 max-[300px]:max-w-40 md:table-cell md:max-w-50 md:text-base md:font-normal">
                         <Link
@@ -199,7 +199,7 @@ export default function Pizzas({
                       </TableCell>
                       <TableCell
                         className="block before:content-[attr(data-label)] md:table-cell md:before:content-none"
-                        data-label="Pizzas: "
+                        data-label="Pizza recipes: "
                       >
                         {orderItems.length}
                       </TableCell>
@@ -252,9 +252,9 @@ const ActionLinks: FC<{ deletable: boolean; id: string; name: string }> = ({
         ></AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Pizza</AlertDialogTitle>
+            <AlertDialogTitle>Delete Pizza Recipe</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete pizza{" "}
+              Are you sure you want to delete the pizza recipe{" "}
               <span className="font-bold">{name}</span>? This action cannot be
               undone.
             </AlertDialogDescription>

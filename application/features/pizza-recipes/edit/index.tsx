@@ -4,24 +4,24 @@ import { parseWithZod } from "@conform-to/zod/v4";
 import prisma from "~/utils/prisma.server";
 import { data, redirect } from "react-router";
 import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
-import { PizzaForm } from "~/features/pizzas/common/components/pizza-form";
+import { PizzaRecipeForm } from "~/features/pizza-recipes/common/components/pizza-recipe-form";
 import type { EntityData } from "~/types/entities";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 import { storeEditionSuccessNotificationInSession } from "~/utils/notifications/store-edition-success-notification-in-session.server";
-import { pizzaSchema } from "~/features/pizzas/common/schemas";
+import { pizzaRecipeSchema } from "~/features/pizza-recipes/common/schemas";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
-  const pizza = await prisma.pizza.findFirst({
+  const pizzaRecipe = await prisma.pizzaRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (pizza === null) {
+  if (pizzaRecipe === null) {
     const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
-      entity: "pizza",
+      entity: "pizza recipe",
       request,
     });
-    return redirect("/pizzas", {
+    return redirect("/pizza-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
@@ -29,7 +29,7 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   const formData = await request.formData();
   const submission = await parseWithZod(formData, {
     async: true,
-    schema: pizzaSchema,
+    schema: pizzaRecipeSchema,
   });
 
   if (submission.status !== "success") {
@@ -39,7 +39,7 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   if (submission.status === "success") {
     const { description, name, recipeItems } = submission.value;
 
-    await prisma.pizza.update({
+    await prisma.pizzaRecipe.update({
       data: {
         description,
         name,
@@ -56,20 +56,20 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
     });
 
     const cookieHeaderValue = await storeEditionSuccessNotificationInSession({
-      editionPath: `/pizzas/${id}/edit/`,
-      entity: "pizza",
+      editionPath: `/pizza-recipes/${id}/edit/`,
+      entity: "pizza recipe",
       name,
       request,
     });
-    return redirect("/pizzas", {
+    return redirect("/pizza-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
 };
 
 export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
-  const [pizza, ingredients] = await Promise.all([
-    prisma.pizza.findFirst({
+  const [pizzaRecipe, ingredients] = await Promise.all([
+    prisma.pizzaRecipe.findFirst({
       select: {
         description: true,
         name: true,
@@ -93,23 +93,23 @@ export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
     }),
   ]);
 
-  if (pizza === null) {
-    throw data({ entity: "pizza" } satisfies EntityData, {
+  if (pizzaRecipe === null) {
+    throw data({ entity: "pizza recipe" } satisfies EntityData, {
       status: 404,
     });
   }
 
   return {
-    pizza,
+    pizzaRecipe,
     ingredients,
   };
 };
 
-export default function EditPizza({
+export default function EditPizzaRecipe({
   actionData,
-  loaderData: { pizza, ingredients },
+  loaderData: { pizzaRecipe, ingredients },
 }: Route.ComponentProps) {
-  const { description, name, recipeItems } = pizza;
+  const { description, name, recipeItems } = pizzaRecipe;
 
   const formConfig = useForm({
     defaultValue: {
@@ -123,17 +123,17 @@ export default function EditPizza({
     },
     lastResult: actionData,
     onValidate: ({ formData }) =>
-      parseWithZod(formData, { schema: pizzaSchema }),
+      parseWithZod(formData, { schema: pizzaRecipeSchema }),
     shouldValidate: "onBlur",
   });
 
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Edit Pizza</PageTitle>
-        <PageIntro>A pizza is an integral part of a pizza.</PageIntro>
+        <PageTitle>Edit Pizza Recipe</PageTitle>
+        <PageIntro>A pizza recipe is an integral part of the menu.</PageIntro>
       </PageHeader>
-      <PizzaForm formConfig={formConfig} ingredients={ingredients} />
+      <PizzaRecipeForm formConfig={formConfig} ingredients={ingredients} />
     </Page>
   );
 }

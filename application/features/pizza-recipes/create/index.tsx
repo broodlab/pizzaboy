@@ -2,17 +2,17 @@ import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 import { redirect } from "react-router";
 import { useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
-import { PizzaForm } from "~/features/pizzas/common/components/pizza-form";
+import { PizzaRecipeForm } from "~/features/pizza-recipes/common/components/pizza-recipe-form";
 import type { Route } from "./+types";
 import prisma from "~/utils/prisma.server";
 import { storeCreationSuccessNotificationInSession } from "~/utils/notifications/store-creation-success-notification-in-session.server";
-import { pizzaSchema } from "~/features/pizzas/common/schemas";
+import { pizzaRecipeSchema } from "~/features/pizza-recipes/common/schemas";
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
   const submission = await parseWithZod(formData, {
     async: true,
-    schema: pizzaSchema,
+    schema: pizzaRecipeSchema,
   });
 
   if (submission.status !== "success") {
@@ -22,7 +22,7 @@ export const action = async ({ request }: Route.ActionArgs) => {
   if (submission.status === "success") {
     const { description, name, recipeItems } = submission.value;
 
-    const { id } = await prisma.pizza.create({
+    const { id } = await prisma.pizzaRecipe.create({
       data: {
         description,
         name,
@@ -42,12 +42,12 @@ export const action = async ({ request }: Route.ActionArgs) => {
     });
 
     const cookieHeaderValue = await storeCreationSuccessNotificationInSession({
-      editionPath: `/pizzas/${id}/edit/`,
-      entity: "pizza",
+      editionPath: `/pizza-recipes/${id}/edit/`,
+      entity: "pizza recipe",
       name,
       request,
     });
-    return redirect("/pizzas", {
+    return redirect("/pizza-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
@@ -60,26 +60,26 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   });
 };
 
-export default function CreatePizza({
+export default function CreatePizzaRecipe({
   actionData,
   loaderData: ingredients,
 }: Route.ComponentProps) {
   const formConfig = useForm({
     lastResult: actionData,
     onValidate: ({ formData }) =>
-      parseWithZod(formData, { schema: pizzaSchema }),
+      parseWithZod(formData, { schema: pizzaRecipeSchema }),
     shouldValidate: "onBlur",
   });
 
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Create Pizza</PageTitle>
+        <PageTitle>Create Pizza Recipe</PageTitle>
         <PageIntro>
-          Create a pizza that will be offered to your guests on the menu..
+          Create a pizza recipe that will be offered to your guests on the menu.
         </PageIntro>
       </PageHeader>
-      <PizzaForm formConfig={formConfig} ingredients={ingredients} />
+      <PizzaRecipeForm formConfig={formConfig} ingredients={ingredients} />
     </Page>
   );
 }

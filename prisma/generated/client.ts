@@ -67,10 +67,10 @@ export type OrderItem = Prisma.OrderItemModel;
  */
 export type Size = Prisma.SizeModel;
 /**
- * Model Pizza
+ * Model PizzaRecipe
  *
  */
-export type Pizza = Prisma.PizzaModel;
+export type PizzaRecipe = Prisma.PizzaRecipeModel;
 /**
  * Model Dough
  *

@@ -93,12 +93,12 @@ export type PrismaVersion = {
 };
 
 /**
- * Prisma Client JS version: 7.8.0
- * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.8.0",
-  engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a",
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
 };
 
 /**
@@ -173,6 +173,22 @@ export type Subset<T, U> = {
 };
 
 /**
+ * Resolved type of the argument passed to the `PrismaClient` constructor.
+ *
+ * When called without a narrower options type (the common case), this resolves
+ * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+ * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+ * the argument is missing or incomplete. When the user supplies a narrower
+ * options type (e.g. via a literal), it falls back to `Subset` to keep
+ * filtering out unknown properties.
+ */
+export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> = [
+  PrismaClientOptions,
+] extends [Options]
+  ? PrismaClientOptions
+  : Subset<Options, PrismaClientOptions>;
+
+/**
  * SelectSubset
  * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
  * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -201,7 +217,7 @@ type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
  */
 export type XOR<T, U> = T extends object
   ? U extends object
-    ? (Without<T, U> & U) | (Without<U, T> & T)
+    ? ((Without<T, U> & U) | (Without<U, T> & T)) & object
     : U
   : T;
 
@@ -415,7 +431,7 @@ export const ModelName = {
   Order: "Order",
   OrderItem: "OrderItem",
   Size: "Size",
-  Pizza: "Pizza",
+  PizzaRecipe: "PizzaRecipe",
   Dough: "Dough",
   RecipeItem: "RecipeItem",
   Ingredient: "Ingredient",
@@ -445,7 +461,7 @@ export type TypeMap<
       | "order"
       | "orderItem"
       | "size"
-      | "pizza"
+      | "pizzaRecipe"
       | "dough"
       | "recipeItem"
       | "ingredient";
@@ -756,78 +772,78 @@ export type TypeMap<
         };
       };
     };
-    Pizza: {
-      payload: Prisma.$PizzaPayload<ExtArgs>;
-      fields: Prisma.PizzaFieldRefs;
+    PizzaRecipe: {
+      payload: Prisma.$PizzaRecipePayload<ExtArgs>;
+      fields: Prisma.PizzaRecipeFieldRefs;
       operations: {
         findUnique: {
-          args: Prisma.PizzaFindUniqueArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload> | null;
+          args: Prisma.PizzaRecipeFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload> | null;
         };
         findUniqueOrThrow: {
-          args: Prisma.PizzaFindUniqueOrThrowArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>;
+          args: Prisma.PizzaRecipeFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>;
         };
         findFirst: {
-          args: Prisma.PizzaFindFirstArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload> | null;
+          args: Prisma.PizzaRecipeFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload> | null;
         };
         findFirstOrThrow: {
-          args: Prisma.PizzaFindFirstOrThrowArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>;
+          args: Prisma.PizzaRecipeFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>;
         };
         findMany: {
-          args: Prisma.PizzaFindManyArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>[];
+          args: Prisma.PizzaRecipeFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>[];
         };
         create: {
-          args: Prisma.PizzaCreateArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>;
+          args: Prisma.PizzaRecipeCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>;
         };
         createMany: {
-          args: Prisma.PizzaCreateManyArgs<ExtArgs>;
+          args: Prisma.PizzaRecipeCreateManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         createManyAndReturn: {
-          args: Prisma.PizzaCreateManyAndReturnArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>[];
+          args: Prisma.PizzaRecipeCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>[];
         };
         delete: {
-          args: Prisma.PizzaDeleteArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>;
+          args: Prisma.PizzaRecipeDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>;
         };
         update: {
-          args: Prisma.PizzaUpdateArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>;
+          args: Prisma.PizzaRecipeUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>;
         };
         deleteMany: {
-          args: Prisma.PizzaDeleteManyArgs<ExtArgs>;
+          args: Prisma.PizzaRecipeDeleteManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         updateMany: {
-          args: Prisma.PizzaUpdateManyArgs<ExtArgs>;
+          args: Prisma.PizzaRecipeUpdateManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         updateManyAndReturn: {
-          args: Prisma.PizzaUpdateManyAndReturnArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>[];
+          args: Prisma.PizzaRecipeUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>[];
         };
         upsert: {
-          args: Prisma.PizzaUpsertArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaPayload>;
+          args: Prisma.PizzaRecipeUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PizzaRecipePayload>;
         };
         aggregate: {
-          args: Prisma.PizzaAggregateArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePizza>;
+          args: Prisma.PizzaRecipeAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePizzaRecipe>;
         };
         groupBy: {
-          args: Prisma.PizzaGroupByArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.PizzaGroupByOutputType>[];
+          args: Prisma.PizzaRecipeGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.PizzaRecipeGroupByOutputType>[];
         };
         count: {
-          args: Prisma.PizzaCountArgs<ExtArgs>;
+          args: Prisma.PizzaRecipeCountArgs<ExtArgs>;
           result:
-            | runtime.Types.Utils.Optional<Prisma.PizzaCountAggregateOutputType>
+            | runtime.Types.Utils.Optional<Prisma.PizzaRecipeCountAggregateOutputType>
             | number;
         };
       };
@@ -1124,7 +1140,7 @@ export const OrderItemScalarFieldEnum = {
   updatedAt: "updatedAt",
   doughId: "doughId",
   orderId: "orderId",
-  pizzaId: "pizzaId",
+  pizzaRecipeId: "pizzaRecipeId",
   sizeId: "sizeId",
 } as const;
 
@@ -1143,7 +1159,7 @@ export const SizeScalarFieldEnum = {
 export type SizeScalarFieldEnum =
   (typeof SizeScalarFieldEnum)[keyof typeof SizeScalarFieldEnum];
 
-export const PizzaScalarFieldEnum = {
+export const PizzaRecipeScalarFieldEnum = {
   id: "id",
   name: "name",
   description: "description",
@@ -1152,8 +1168,8 @@ export const PizzaScalarFieldEnum = {
   userId: "userId",
 } as const;
 
-export type PizzaScalarFieldEnum =
-  (typeof PizzaScalarFieldEnum)[keyof typeof PizzaScalarFieldEnum];
+export type PizzaRecipeScalarFieldEnum =
+  (typeof PizzaRecipeScalarFieldEnum)[keyof typeof PizzaRecipeScalarFieldEnum];
 
 export const DoughScalarFieldEnum = {
   id: "id",
@@ -1175,7 +1191,7 @@ export const RecipeItemScalarFieldEnum = {
   updatedAt: "updatedAt",
   doughId: "doughId",
   ingredientId: "ingredientId",
-  pizzaId: "pizzaId",
+  pizzaRecipeId: "pizzaRecipeId",
 } as const;
 
 export type RecipeItemScalarFieldEnum =
@@ -1275,22 +1291,10 @@ export const defineExtension = runtime.Extensions
 >;
 export type DefaultPrismaClient = PrismaClient;
 export type ErrorFormat = "pretty" | "colorless" | "minimal";
-export type PrismaClientOptions = (
-  | {
-      /**
-       * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-pg`.
-       */
-      adapter: runtime.SqlDriverAdapterFactory;
-      accelerateUrl?: never;
-    }
-  | {
-      /**
-       * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
-       */
-      accelerateUrl: string;
-      adapter?: never;
-    }
-) & {
+/**
+ * Options common to all variants of `PrismaClientOptions`, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
+ */
+export interface PrismaClientBaseOptions {
   /**
    * @default "colorless"
    */
@@ -1376,13 +1380,64 @@ export type PrismaClientOptions = (
    * ```
    */
   queryPlanCacheMaxSize?: number;
-};
+}
+
+/**
+ * `PrismaClient` options for connecting to your database through Prisma Accelerate instead of a driver adapter.
+ *
+ * Learn more: https://pris.ly/d/accelerate
+ */
+export interface PrismaClientOptionsWithAccelerateUrl extends PrismaClientBaseOptions {
+  /**
+   * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+   *
+   * Learn more: https://pris.ly/d/accelerate
+   */
+  accelerateUrl: string;
+  adapter?: never;
+}
+
+/**
+ * `PrismaClient` options for connecting to your database through a driver adapter. This is the common case in Prisma 7.
+ *
+ * Learn more: https://pris.ly/d/driver-adapters
+ */
+export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions {
+  /**
+   * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+   *
+   * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+   *
+   * Learn more: https://pris.ly/d/driver-adapters
+   *
+   * @example
+   * ```ts
+   * import { PrismaPg } from '@prisma/adapter-pg'
+   * import { PrismaClient } from './generated/prisma/client'
+   *
+   * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * const prisma = new PrismaClient({ adapter })
+   * ```
+   */
+  adapter: runtime.SqlDriverAdapterFactory;
+  accelerateUrl?: never;
+}
+
+/**
+ * Options passed to the `PrismaClient` constructor.
+ *
+ * A driver adapter (or, alternatively, a Prisma Accelerate URL) is **required**. See {@link PrismaClientOptionsWithAdapter} and {@link PrismaClientOptionsWithAccelerateUrl} for the two variants. All other properties live in {@link PrismaClientBaseOptions} and are optional.
+ *
+ * Learn more about driver adapters: https://pris.ly/d/driver-adapters
+ */
+export type PrismaClientOptions =
+  PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter;
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit;
   order?: Prisma.OrderOmit;
   orderItem?: Prisma.OrderItemOmit;
   size?: Prisma.SizeOmit;
-  pizza?: Prisma.PizzaOmit;
+  pizzaRecipe?: Prisma.PizzaRecipeOmit;
   dough?: Prisma.DoughOmit;
   recipeItem?: Prisma.RecipeItemOmit;
   ingredient?: Prisma.IngredientOmit;
