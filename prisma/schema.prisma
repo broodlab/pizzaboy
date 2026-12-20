@@ -15,11 +15,11 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  doughs      Dough[]
-  ingredients Ingredient[]
-  orders      Order[]
-  pizzas      Pizza[]
-  sizes       Size[]
+  doughs       Dough[]
+  ingredients  Ingredient[]
+  orders       Order[]
+  pizzaRecipes PizzaRecipe[]
+  sizes        Size[]
 }
 
 model Order {
@@ -40,14 +40,14 @@ model OrderItem {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  dough   Dough?  @relation(fields: [doughId], references: [id], onDelete: SetNull)
-  doughId String?
-  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  orderId String
-  pizza   Pizza?  @relation(fields: [pizzaId], references: [id], onDelete: SetNull)
-  pizzaId String?
-  size    Size?   @relation(fields: [sizeId], references: [id], onDelete: SetNull)
-  sizeId  String?
+  dough         Dough?       @relation(fields: [doughId], references: [id], onDelete: SetNull)
+  doughId       String?
+  order         Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId       String
+  pizzaRecipe   PizzaRecipe? @relation(fields: [pizzaRecipeId], references: [id], onDelete: SetNull)
+  pizzaRecipeId String?
+  size          Size?        @relation(fields: [sizeId], references: [id], onDelete: SetNull)
+  sizeId        String?
 }
 
 model Size {
@@ -63,7 +63,7 @@ model Size {
   userId     String
 }
 
-model Pizza {
+model PizzaRecipe {
   id          String  @id @default(cuid())
   name        String
   description String?
@@ -99,12 +99,12 @@ model RecipeItem {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  dough        Dough?     @relation(fields: [doughId], references: [id], onDelete: Cascade)
-  doughId      String?
-  ingredient   Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
-  ingredientId String
-  pizza        Pizza?     @relation(fields: [pizzaId], references: [id], onDelete: Cascade)
-  pizzaId      String?
+  dough         Dough?       @relation(fields: [doughId], references: [id], onDelete: Cascade)
+  doughId       String?
+  ingredient    Ingredient   @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+  ingredientId  String
+  pizzaRecipe   PizzaRecipe? @relation(fields: [pizzaRecipeId], references: [id], onDelete: Cascade)
+  pizzaRecipeId String?
 }
 
 model Ingredient {

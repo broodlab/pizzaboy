@@ -199,7 +199,7 @@ export default function Doughs({
                       </TableCell>
                       <TableCell
                         className="block before:content-[attr(data-label)] md:table-cell md:before:content-none"
-                        data-label="Pizzas: "
+                        data-label="Pizza recipes: "
                       >
                         {orderItems.length}
                       </TableCell>

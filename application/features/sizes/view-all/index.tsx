@@ -82,7 +82,7 @@ export default function Sizes({
     <Page>
       <PageHeader>
         <PageTitle>Sizes</PageTitle>
-        <PageIntro>Manage the sizes of your pizzas.</PageIntro>
+        <PageIntro>Manage sizes for your pizzas.</PageIntro>
       </PageHeader>
       <Notifications />
       <SizeForm formConfig={formConfig} />

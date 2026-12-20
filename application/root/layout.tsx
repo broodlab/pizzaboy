@@ -24,7 +24,7 @@ export const Layout: FC<PropsWithChildren> = ({ children }) => (
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton>
-                <Link to="/pizzas">Pizzas</Link>
+                <Link to="/pizza-recipes">Pizza Recipes</Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
