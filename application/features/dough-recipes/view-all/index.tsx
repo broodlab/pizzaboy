@@ -52,31 +52,31 @@ export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
   const id = formData.get("id") as string;
 
-  const dough = await prisma.dough.findFirst({
+  const doughRecipe = await prisma.doughRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (dough === null) {
+  if (doughRecipe === null) {
     const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
-      entity: "dough",
+      entity: "dough recipe",
       request,
     });
-    return redirect("/doughs", {
+    return redirect("/dough-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
 
-  await prisma.dough.delete({
+  await prisma.doughRecipe.delete({
     where: { id },
   });
 
   const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
-    entity: "dough",
-    name: dough.name,
+    entity: "dough recipe",
+    name: doughRecipe.name,
     request,
   });
-  return redirect("/doughs", {
+  return redirect("/dough-recipes", {
     headers: { "Set-Cookie": cookieHeaderValue },
   });
 };
@@ -93,7 +93,7 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
     name = searchParams.get("name") as string;
   }
 
-  const doughs = await prisma.dough.findMany({
+  const doughRecipes = await prisma.doughRecipe.findMany({
     select: { id: true, name: true, orderItems: { select: { id: true } } },
     where: {
       name: {
@@ -103,13 +103,13 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   });
 
   return data(
-    { ...rawNotification, doughs },
+    { ...rawNotification, doughRecipes },
     { headers: { "Set-Cookie": await commitSession(session) } },
   );
 };
 
-export default function Doughs({
-  loaderData: { doughs },
+export default function DoughRecipes({
+  loaderData: { doughRecipes },
 }: Route.ComponentProps) {
   const location = useLocation();
   const visibleFilterForm = location.pathname.includes("/filter");
@@ -118,8 +118,8 @@ export default function Doughs({
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Doughs</PageTitle>
-        <PageIntro>Search and manage your doughs.</PageIntro>
+        <PageTitle>Dough Recipes</PageTitle>
+        <PageIntro>Search and manage your dough recipes.</PageIntro>
       </PageHeader>
       <div>
         <Notifications />
@@ -140,7 +140,7 @@ export default function Doughs({
           <Button
             nativeButton={false}
             render={
-              <Link to="/doughs">
+              <Link to="/dough-recipes">
                 <ClearFilterIcon /> Clear
               </Link>
             }
@@ -171,21 +171,21 @@ export default function Doughs({
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
-              {doughs.length === 0 && (
+              {doughRecipes.length === 0 && (
                 <TableBody>
                   <TableRow>
                     <TableCell colSpan={3}>
                       <div className="items-top flex flex-row gap-2">
                         <InfoIcon className="size-5 text-blue-500" />
-                        <span>No doughs or no matching filter(s).</span>
+                        <span>No dough recipes or no matching filter(s).</span>
                       </div>
                     </TableCell>
                   </TableRow>
                 </TableBody>
               )}
-              {doughs.length > 0 && (
+              {doughRecipes.length > 0 && (
                 <TableBody>
-                  {doughs.map(({ id, name, orderItems }) => (
+                  {doughRecipes.map(({ id, name, orderItems }) => (
                     <TableRow key={id}>
                       <TableCell className="block max-w-50 truncate text-lg font-semibold max-[768px]:max-w-140 max-[750px]:max-w-130 max-[700px]:max-w-120 max-[650px]:max-w-110 max-[600px]:max-w-100 max-[550px]:max-w-90 max-[500px]:max-w-80 max-[450px]:max-w-70 max-[400px]:max-w-60 max-[350px]:max-w-50 max-[300px]:max-w-40 md:table-cell md:max-w-50 md:text-base md:font-normal">
                         <Link
@@ -252,9 +252,9 @@ const ActionLinks: FC<{ deletable: boolean; id: string; name: string }> = ({
         ></AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Dough</AlertDialogTitle>
+            <AlertDialogTitle>Delete Dough Recipe</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete dough{" "}
+              Are you sure you want to delete the dough recipe{" "}
               <span className="font-bold">{name}</span>? This action cannot be
               undone.
             </AlertDialogDescription>

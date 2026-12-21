@@ -59,7 +59,7 @@ export const ModelName = {
   OrderItem: "OrderItem",
   Size: "Size",
   PizzaRecipe: "PizzaRecipe",
-  Dough: "Dough",
+  DoughRecipe: "DoughRecipe",
   RecipeItem: "RecipeItem",
   Ingredient: "Ingredient",
 } as const;
@@ -103,7 +103,7 @@ export const OrderItemScalarFieldEnum = {
   amount: "amount",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
-  doughId: "doughId",
+  doughRecipeId: "doughRecipeId",
   orderId: "orderId",
   pizzaRecipeId: "pizzaRecipeId",
   sizeId: "sizeId",
@@ -136,7 +136,7 @@ export const PizzaRecipeScalarFieldEnum = {
 export type PizzaRecipeScalarFieldEnum =
   (typeof PizzaRecipeScalarFieldEnum)[keyof typeof PizzaRecipeScalarFieldEnum];
 
-export const DoughScalarFieldEnum = {
+export const DoughRecipeScalarFieldEnum = {
   id: "id",
   name: "name",
   description: "description",
@@ -145,8 +145,8 @@ export const DoughScalarFieldEnum = {
   userId: "userId",
 } as const;
 
-export type DoughScalarFieldEnum =
-  (typeof DoughScalarFieldEnum)[keyof typeof DoughScalarFieldEnum];
+export type DoughRecipeScalarFieldEnum =
+  (typeof DoughRecipeScalarFieldEnum)[keyof typeof DoughRecipeScalarFieldEnum];
 
 export const RecipeItemScalarFieldEnum = {
   id: "id",
@@ -154,7 +154,7 @@ export const RecipeItemScalarFieldEnum = {
   index: "index",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
-  doughId: "doughId",
+  doughRecipeId: "doughRecipeId",
   ingredientId: "ingredientId",
   pizzaRecipeId: "pizzaRecipeId",
 } as const;

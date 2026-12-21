@@ -39,7 +39,7 @@ export type OrderItemMinAggregateOutputType = {
   amount: number | null;
   createdAt: Date | null;
   updatedAt: Date | null;
-  doughId: string | null;
+  doughRecipeId: string | null;
   orderId: string | null;
   pizzaRecipeId: string | null;
   sizeId: string | null;
@@ -50,7 +50,7 @@ export type OrderItemMaxAggregateOutputType = {
   amount: number | null;
   createdAt: Date | null;
   updatedAt: Date | null;
-  doughId: string | null;
+  doughRecipeId: string | null;
   orderId: string | null;
   pizzaRecipeId: string | null;
   sizeId: string | null;
@@ -61,7 +61,7 @@ export type OrderItemCountAggregateOutputType = {
   amount: number;
   createdAt: number;
   updatedAt: number;
-  doughId: number;
+  doughRecipeId: number;
   orderId: number;
   pizzaRecipeId: number;
   sizeId: number;
@@ -81,7 +81,7 @@ export type OrderItemMinAggregateInputType = {
   amount?: true;
   createdAt?: true;
   updatedAt?: true;
-  doughId?: true;
+  doughRecipeId?: true;
   orderId?: true;
   pizzaRecipeId?: true;
   sizeId?: true;
@@ -92,7 +92,7 @@ export type OrderItemMaxAggregateInputType = {
   amount?: true;
   createdAt?: true;
   updatedAt?: true;
-  doughId?: true;
+  doughRecipeId?: true;
   orderId?: true;
   pizzaRecipeId?: true;
   sizeId?: true;
@@ -103,7 +103,7 @@ export type OrderItemCountAggregateInputType = {
   amount?: true;
   createdAt?: true;
   updatedAt?: true;
-  doughId?: true;
+  doughRecipeId?: true;
   orderId?: true;
   pizzaRecipeId?: true;
   sizeId?: true;
@@ -208,7 +208,7 @@ export type OrderItemGroupByOutputType = {
   amount: number;
   createdAt: Date;
   updatedAt: Date;
-  doughId: string | null;
+  doughRecipeId: string | null;
   orderId: string;
   pizzaRecipeId: string | null;
   sizeId: string | null;
@@ -240,13 +240,13 @@ export type OrderItemWhereInput = {
   amount?: Prisma.IntFilter<"OrderItem"> | number;
   createdAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string;
-  doughId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
+  doughRecipeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
   orderId?: Prisma.StringFilter<"OrderItem"> | string;
   pizzaRecipeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
   sizeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
-  dough?: Prisma.XOR<
-    Prisma.DoughNullableScalarRelationFilter,
-    Prisma.DoughWhereInput
+  doughRecipe?: Prisma.XOR<
+    Prisma.DoughRecipeNullableScalarRelationFilter,
+    Prisma.DoughRecipeWhereInput
   > | null;
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>;
   pizzaRecipe?: Prisma.XOR<
@@ -264,11 +264,11 @@ export type OrderItemOrderByWithRelationInput = {
   amount?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  doughId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  doughRecipeId?: Prisma.SortOrderInput | Prisma.SortOrder;
   orderId?: Prisma.SortOrder;
   pizzaRecipeId?: Prisma.SortOrderInput | Prisma.SortOrder;
   sizeId?: Prisma.SortOrderInput | Prisma.SortOrder;
-  dough?: Prisma.DoughOrderByWithRelationInput;
+  doughRecipe?: Prisma.DoughRecipeOrderByWithRelationInput;
   order?: Prisma.OrderOrderByWithRelationInput;
   pizzaRecipe?: Prisma.PizzaRecipeOrderByWithRelationInput;
   size?: Prisma.SizeOrderByWithRelationInput;
@@ -283,13 +283,13 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<
     amount?: Prisma.IntFilter<"OrderItem"> | number;
     createdAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string;
-    doughId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
+    doughRecipeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
     orderId?: Prisma.StringFilter<"OrderItem"> | string;
     pizzaRecipeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
     sizeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
-    dough?: Prisma.XOR<
-      Prisma.DoughNullableScalarRelationFilter,
-      Prisma.DoughWhereInput
+    doughRecipe?: Prisma.XOR<
+      Prisma.DoughRecipeNullableScalarRelationFilter,
+      Prisma.DoughRecipeWhereInput
     > | null;
     order?: Prisma.XOR<
       Prisma.OrderScalarRelationFilter,
@@ -312,7 +312,7 @@ export type OrderItemOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  doughId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  doughRecipeId?: Prisma.SortOrderInput | Prisma.SortOrder;
   orderId?: Prisma.SortOrder;
   pizzaRecipeId?: Prisma.SortOrderInput | Prisma.SortOrder;
   sizeId?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -335,7 +335,7 @@ export type OrderItemScalarWhereWithAggregatesInput = {
   amount?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OrderItem"> | Date | string;
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"OrderItem"> | Date | string;
-  doughId?:
+  doughRecipeId?:
     Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null;
   orderId?: Prisma.StringWithAggregatesFilter<"OrderItem"> | string;
   pizzaRecipeId?:
@@ -349,7 +349,7 @@ export type OrderItemCreateInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  dough?: Prisma.DoughCreateNestedOneWithoutOrderItemsInput;
+  doughRecipe?: Prisma.DoughRecipeCreateNestedOneWithoutOrderItemsInput;
   order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput;
   pizzaRecipe?: Prisma.PizzaRecipeCreateNestedOneWithoutOrderItemsInput;
   size?: Prisma.SizeCreateNestedOneWithoutOrderItemsInput;
@@ -360,7 +360,7 @@ export type OrderItemUncheckedCreateInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   orderId: string;
   pizzaRecipeId?: string | null;
   sizeId?: string | null;
@@ -371,7 +371,7 @@ export type OrderItemUpdateInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  dough?: Prisma.DoughUpdateOneWithoutOrderItemsNestedInput;
+  doughRecipe?: Prisma.DoughRecipeUpdateOneWithoutOrderItemsNestedInput;
   order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput;
   pizzaRecipe?: Prisma.PizzaRecipeUpdateOneWithoutOrderItemsNestedInput;
   size?: Prisma.SizeUpdateOneWithoutOrderItemsNestedInput;
@@ -382,7 +382,8 @@ export type OrderItemUncheckedUpdateInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   orderId?: Prisma.StringFieldUpdateOperationsInput | string;
   pizzaRecipeId?:
     Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -394,7 +395,7 @@ export type OrderItemCreateManyInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   orderId: string;
   pizzaRecipeId?: string | null;
   sizeId?: string | null;
@@ -412,7 +413,8 @@ export type OrderItemUncheckedUpdateManyInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   orderId?: Prisma.StringFieldUpdateOperationsInput | string;
   pizzaRecipeId?:
     Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -434,7 +436,7 @@ export type OrderItemCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  doughId?: Prisma.SortOrder;
+  doughRecipeId?: Prisma.SortOrder;
   orderId?: Prisma.SortOrder;
   pizzaRecipeId?: Prisma.SortOrder;
   sizeId?: Prisma.SortOrder;
@@ -449,7 +451,7 @@ export type OrderItemMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  doughId?: Prisma.SortOrder;
+  doughRecipeId?: Prisma.SortOrder;
   orderId?: Prisma.SortOrder;
   pizzaRecipeId?: Prisma.SortOrder;
   sizeId?: Prisma.SortOrder;
@@ -460,7 +462,7 @@ export type OrderItemMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  doughId?: Prisma.SortOrder;
+  doughRecipeId?: Prisma.SortOrder;
   orderId?: Prisma.SortOrder;
   pizzaRecipeId?: Prisma.SortOrder;
   sizeId?: Prisma.SortOrder;
@@ -770,53 +772,53 @@ export type OrderItemUncheckedUpdateManyWithoutPizzaRecipeNestedInput = {
     Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[];
 };
 
-export type OrderItemCreateNestedManyWithoutDoughInput = {
+export type OrderItemCreateNestedManyWithoutDoughRecipeInput = {
   create?:
     | Prisma.XOR<
-        Prisma.OrderItemCreateWithoutDoughInput,
-        Prisma.OrderItemUncheckedCreateWithoutDoughInput
+        Prisma.OrderItemCreateWithoutDoughRecipeInput,
+        Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput
       >
-    | Prisma.OrderItemCreateWithoutDoughInput[]
-    | Prisma.OrderItemUncheckedCreateWithoutDoughInput[];
+    | Prisma.OrderItemCreateWithoutDoughRecipeInput[]
+    | Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput[];
   connectOrCreate?:
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput[];
-  createMany?: Prisma.OrderItemCreateManyDoughInputEnvelope;
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput[];
+  createMany?: Prisma.OrderItemCreateManyDoughRecipeInputEnvelope;
   connect?:
     Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
 };
 
-export type OrderItemUncheckedCreateNestedManyWithoutDoughInput = {
+export type OrderItemUncheckedCreateNestedManyWithoutDoughRecipeInput = {
   create?:
     | Prisma.XOR<
-        Prisma.OrderItemCreateWithoutDoughInput,
-        Prisma.OrderItemUncheckedCreateWithoutDoughInput
+        Prisma.OrderItemCreateWithoutDoughRecipeInput,
+        Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput
       >
-    | Prisma.OrderItemCreateWithoutDoughInput[]
-    | Prisma.OrderItemUncheckedCreateWithoutDoughInput[];
+    | Prisma.OrderItemCreateWithoutDoughRecipeInput[]
+    | Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput[];
   connectOrCreate?:
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput[];
-  createMany?: Prisma.OrderItemCreateManyDoughInputEnvelope;
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput[];
+  createMany?: Prisma.OrderItemCreateManyDoughRecipeInputEnvelope;
   connect?:
     Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
 };
 
-export type OrderItemUpdateManyWithoutDoughNestedInput = {
+export type OrderItemUpdateManyWithoutDoughRecipeNestedInput = {
   create?:
     | Prisma.XOR<
-        Prisma.OrderItemCreateWithoutDoughInput,
-        Prisma.OrderItemUncheckedCreateWithoutDoughInput
+        Prisma.OrderItemCreateWithoutDoughRecipeInput,
+        Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput
       >
-    | Prisma.OrderItemCreateWithoutDoughInput[]
-    | Prisma.OrderItemUncheckedCreateWithoutDoughInput[];
+    | Prisma.OrderItemCreateWithoutDoughRecipeInput[]
+    | Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput[];
   connectOrCreate?:
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput[];
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput[];
   upsert?:
-    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughInput
-    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughInput[];
-  createMany?: Prisma.OrderItemCreateManyDoughInputEnvelope;
+    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughRecipeInput
+    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughRecipeInput[];
+  createMany?: Prisma.OrderItemCreateManyDoughRecipeInputEnvelope;
   set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
   disconnect?:
     Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
@@ -825,30 +827,30 @@ export type OrderItemUpdateManyWithoutDoughNestedInput = {
   connect?:
     Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
   update?:
-    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughInput
-    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughInput[];
+    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughRecipeInput
+    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughRecipeInput[];
   updateMany?:
-    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughInput
-    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughInput[];
+    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughRecipeInput
+    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughRecipeInput[];
   deleteMany?:
     Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[];
 };
 
-export type OrderItemUncheckedUpdateManyWithoutDoughNestedInput = {
+export type OrderItemUncheckedUpdateManyWithoutDoughRecipeNestedInput = {
   create?:
     | Prisma.XOR<
-        Prisma.OrderItemCreateWithoutDoughInput,
-        Prisma.OrderItemUncheckedCreateWithoutDoughInput
+        Prisma.OrderItemCreateWithoutDoughRecipeInput,
+        Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput
       >
-    | Prisma.OrderItemCreateWithoutDoughInput[]
-    | Prisma.OrderItemUncheckedCreateWithoutDoughInput[];
+    | Prisma.OrderItemCreateWithoutDoughRecipeInput[]
+    | Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput[];
   connectOrCreate?:
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput
-    | Prisma.OrderItemCreateOrConnectWithoutDoughInput[];
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput
+    | Prisma.OrderItemCreateOrConnectWithoutDoughRecipeInput[];
   upsert?:
-    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughInput
-    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughInput[];
-  createMany?: Prisma.OrderItemCreateManyDoughInputEnvelope;
+    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughRecipeInput
+    | Prisma.OrderItemUpsertWithWhereUniqueWithoutDoughRecipeInput[];
+  createMany?: Prisma.OrderItemCreateManyDoughRecipeInputEnvelope;
   set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
   disconnect?:
     Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
@@ -857,11 +859,11 @@ export type OrderItemUncheckedUpdateManyWithoutDoughNestedInput = {
   connect?:
     Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[];
   update?:
-    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughInput
-    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughInput[];
+    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughRecipeInput
+    | Prisma.OrderItemUpdateWithWhereUniqueWithoutDoughRecipeInput[];
   updateMany?:
-    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughInput
-    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughInput[];
+    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughRecipeInput
+    | Prisma.OrderItemUpdateManyWithWhereWithoutDoughRecipeInput[];
   deleteMany?:
     Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[];
 };
@@ -871,7 +873,7 @@ export type OrderItemCreateWithoutOrderInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  dough?: Prisma.DoughCreateNestedOneWithoutOrderItemsInput;
+  doughRecipe?: Prisma.DoughRecipeCreateNestedOneWithoutOrderItemsInput;
   pizzaRecipe?: Prisma.PizzaRecipeCreateNestedOneWithoutOrderItemsInput;
   size?: Prisma.SizeCreateNestedOneWithoutOrderItemsInput;
 };
@@ -881,7 +883,7 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   pizzaRecipeId?: string | null;
   sizeId?: string | null;
 };
@@ -936,7 +938,7 @@ export type OrderItemScalarWhereInput = {
   amount?: Prisma.IntFilter<"OrderItem"> | number;
   createdAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string;
-  doughId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
+  doughRecipeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
   orderId?: Prisma.StringFilter<"OrderItem"> | string;
   pizzaRecipeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
   sizeId?: Prisma.StringNullableFilter<"OrderItem"> | string | null;
@@ -947,7 +949,7 @@ export type OrderItemCreateWithoutSizeInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  dough?: Prisma.DoughCreateNestedOneWithoutOrderItemsInput;
+  doughRecipe?: Prisma.DoughRecipeCreateNestedOneWithoutOrderItemsInput;
   order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput;
   pizzaRecipe?: Prisma.PizzaRecipeCreateNestedOneWithoutOrderItemsInput;
 };
@@ -957,7 +959,7 @@ export type OrderItemUncheckedCreateWithoutSizeInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   orderId: string;
   pizzaRecipeId?: string | null;
 };
@@ -1008,7 +1010,7 @@ export type OrderItemCreateWithoutPizzaRecipeInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  dough?: Prisma.DoughCreateNestedOneWithoutOrderItemsInput;
+  doughRecipe?: Prisma.DoughRecipeCreateNestedOneWithoutOrderItemsInput;
   order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput;
   size?: Prisma.SizeCreateNestedOneWithoutOrderItemsInput;
 };
@@ -1018,7 +1020,7 @@ export type OrderItemUncheckedCreateWithoutPizzaRecipeInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   orderId: string;
   sizeId?: string | null;
 };
@@ -1065,7 +1067,7 @@ export type OrderItemUpdateManyWithWhereWithoutPizzaRecipeInput = {
   >;
 };
 
-export type OrderItemCreateWithoutDoughInput = {
+export type OrderItemCreateWithoutDoughRecipeInput = {
   id?: string;
   amount?: number;
   createdAt?: Date | string;
@@ -1075,7 +1077,7 @@ export type OrderItemCreateWithoutDoughInput = {
   size?: Prisma.SizeCreateNestedOneWithoutOrderItemsInput;
 };
 
-export type OrderItemUncheckedCreateWithoutDoughInput = {
+export type OrderItemUncheckedCreateWithoutDoughRecipeInput = {
   id?: string;
   amount?: number;
   createdAt?: Date | string;
@@ -1085,45 +1087,45 @@ export type OrderItemUncheckedCreateWithoutDoughInput = {
   sizeId?: string | null;
 };
 
-export type OrderItemCreateOrConnectWithoutDoughInput = {
+export type OrderItemCreateOrConnectWithoutDoughRecipeInput = {
   where: Prisma.OrderItemWhereUniqueInput;
   create: Prisma.XOR<
-    Prisma.OrderItemCreateWithoutDoughInput,
-    Prisma.OrderItemUncheckedCreateWithoutDoughInput
+    Prisma.OrderItemCreateWithoutDoughRecipeInput,
+    Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput
   >;
 };
 
-export type OrderItemCreateManyDoughInputEnvelope = {
+export type OrderItemCreateManyDoughRecipeInputEnvelope = {
   data:
-    | Prisma.OrderItemCreateManyDoughInput
-    | Prisma.OrderItemCreateManyDoughInput[];
+    | Prisma.OrderItemCreateManyDoughRecipeInput
+    | Prisma.OrderItemCreateManyDoughRecipeInput[];
 };
 
-export type OrderItemUpsertWithWhereUniqueWithoutDoughInput = {
+export type OrderItemUpsertWithWhereUniqueWithoutDoughRecipeInput = {
   where: Prisma.OrderItemWhereUniqueInput;
   update: Prisma.XOR<
-    Prisma.OrderItemUpdateWithoutDoughInput,
-    Prisma.OrderItemUncheckedUpdateWithoutDoughInput
+    Prisma.OrderItemUpdateWithoutDoughRecipeInput,
+    Prisma.OrderItemUncheckedUpdateWithoutDoughRecipeInput
   >;
   create: Prisma.XOR<
-    Prisma.OrderItemCreateWithoutDoughInput,
-    Prisma.OrderItemUncheckedCreateWithoutDoughInput
+    Prisma.OrderItemCreateWithoutDoughRecipeInput,
+    Prisma.OrderItemUncheckedCreateWithoutDoughRecipeInput
   >;
 };
 
-export type OrderItemUpdateWithWhereUniqueWithoutDoughInput = {
+export type OrderItemUpdateWithWhereUniqueWithoutDoughRecipeInput = {
   where: Prisma.OrderItemWhereUniqueInput;
   data: Prisma.XOR<
-    Prisma.OrderItemUpdateWithoutDoughInput,
-    Prisma.OrderItemUncheckedUpdateWithoutDoughInput
+    Prisma.OrderItemUpdateWithoutDoughRecipeInput,
+    Prisma.OrderItemUncheckedUpdateWithoutDoughRecipeInput
   >;
 };
 
-export type OrderItemUpdateManyWithWhereWithoutDoughInput = {
+export type OrderItemUpdateManyWithWhereWithoutDoughRecipeInput = {
   where: Prisma.OrderItemScalarWhereInput;
   data: Prisma.XOR<
     Prisma.OrderItemUpdateManyMutationInput,
-    Prisma.OrderItemUncheckedUpdateManyWithoutDoughInput
+    Prisma.OrderItemUncheckedUpdateManyWithoutDoughRecipeInput
   >;
 };
 
@@ -1132,7 +1134,7 @@ export type OrderItemCreateManyOrderInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   pizzaRecipeId?: string | null;
   sizeId?: string | null;
 };
@@ -1142,7 +1144,7 @@ export type OrderItemUpdateWithoutOrderInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  dough?: Prisma.DoughUpdateOneWithoutOrderItemsNestedInput;
+  doughRecipe?: Prisma.DoughRecipeUpdateOneWithoutOrderItemsNestedInput;
   pizzaRecipe?: Prisma.PizzaRecipeUpdateOneWithoutOrderItemsNestedInput;
   size?: Prisma.SizeUpdateOneWithoutOrderItemsNestedInput;
 };
@@ -1152,7 +1154,8 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   pizzaRecipeId?:
     Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   sizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1163,7 +1166,8 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   pizzaRecipeId?:
     Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   sizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1174,7 +1178,7 @@ export type OrderItemCreateManySizeInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   orderId: string;
   pizzaRecipeId?: string | null;
 };
@@ -1184,7 +1188,7 @@ export type OrderItemUpdateWithoutSizeInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  dough?: Prisma.DoughUpdateOneWithoutOrderItemsNestedInput;
+  doughRecipe?: Prisma.DoughRecipeUpdateOneWithoutOrderItemsNestedInput;
   order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput;
   pizzaRecipe?: Prisma.PizzaRecipeUpdateOneWithoutOrderItemsNestedInput;
 };
@@ -1194,7 +1198,8 @@ export type OrderItemUncheckedUpdateWithoutSizeInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   orderId?: Prisma.StringFieldUpdateOperationsInput | string;
   pizzaRecipeId?:
     Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1205,7 +1210,8 @@ export type OrderItemUncheckedUpdateManyWithoutSizeInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   orderId?: Prisma.StringFieldUpdateOperationsInput | string;
   pizzaRecipeId?:
     Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1216,7 +1222,7 @@ export type OrderItemCreateManyPizzaRecipeInput = {
   amount?: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughId?: string | null;
+  doughRecipeId?: string | null;
   orderId: string;
   sizeId?: string | null;
 };
@@ -1226,7 +1232,7 @@ export type OrderItemUpdateWithoutPizzaRecipeInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  dough?: Prisma.DoughUpdateOneWithoutOrderItemsNestedInput;
+  doughRecipe?: Prisma.DoughRecipeUpdateOneWithoutOrderItemsNestedInput;
   order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput;
   size?: Prisma.SizeUpdateOneWithoutOrderItemsNestedInput;
 };
@@ -1236,7 +1242,8 @@ export type OrderItemUncheckedUpdateWithoutPizzaRecipeInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   orderId?: Prisma.StringFieldUpdateOperationsInput | string;
   sizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
@@ -1246,12 +1253,13 @@ export type OrderItemUncheckedUpdateManyWithoutPizzaRecipeInput = {
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  doughRecipeId?:
+    Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   orderId?: Prisma.StringFieldUpdateOperationsInput | string;
   sizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
-export type OrderItemCreateManyDoughInput = {
+export type OrderItemCreateManyDoughRecipeInput = {
   id?: string;
   amount?: number;
   createdAt?: Date | string;
@@ -1261,7 +1269,7 @@ export type OrderItemCreateManyDoughInput = {
   sizeId?: string | null;
 };
 
-export type OrderItemUpdateWithoutDoughInput = {
+export type OrderItemUpdateWithoutDoughRecipeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1271,7 +1279,7 @@ export type OrderItemUpdateWithoutDoughInput = {
   size?: Prisma.SizeUpdateOneWithoutOrderItemsNestedInput;
 };
 
-export type OrderItemUncheckedUpdateWithoutDoughInput = {
+export type OrderItemUncheckedUpdateWithoutDoughRecipeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1282,7 +1290,7 @@ export type OrderItemUncheckedUpdateWithoutDoughInput = {
   sizeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
-export type OrderItemUncheckedUpdateManyWithoutDoughInput = {
+export type OrderItemUncheckedUpdateManyWithoutDoughRecipeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   amount?: Prisma.IntFieldUpdateOperationsInput | number;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1302,11 +1310,11 @@ export type OrderItemSelect<
     amount?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    doughId?: boolean;
+    doughRecipeId?: boolean;
     orderId?: boolean;
     pizzaRecipeId?: boolean;
     sizeId?: boolean;
-    dough?: boolean | Prisma.OrderItem$doughArgs<ExtArgs>;
+    doughRecipe?: boolean | Prisma.OrderItem$doughRecipeArgs<ExtArgs>;
     order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>;
     pizzaRecipe?: boolean | Prisma.OrderItem$pizzaRecipeArgs<ExtArgs>;
     size?: boolean | Prisma.OrderItem$sizeArgs<ExtArgs>;
@@ -1323,11 +1331,11 @@ export type OrderItemSelectCreateManyAndReturn<
     amount?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    doughId?: boolean;
+    doughRecipeId?: boolean;
     orderId?: boolean;
     pizzaRecipeId?: boolean;
     sizeId?: boolean;
-    dough?: boolean | Prisma.OrderItem$doughArgs<ExtArgs>;
+    doughRecipe?: boolean | Prisma.OrderItem$doughRecipeArgs<ExtArgs>;
     order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>;
     pizzaRecipe?: boolean | Prisma.OrderItem$pizzaRecipeArgs<ExtArgs>;
     size?: boolean | Prisma.OrderItem$sizeArgs<ExtArgs>;
@@ -1344,11 +1352,11 @@ export type OrderItemSelectUpdateManyAndReturn<
     amount?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    doughId?: boolean;
+    doughRecipeId?: boolean;
     orderId?: boolean;
     pizzaRecipeId?: boolean;
     sizeId?: boolean;
-    dough?: boolean | Prisma.OrderItem$doughArgs<ExtArgs>;
+    doughRecipe?: boolean | Prisma.OrderItem$doughRecipeArgs<ExtArgs>;
     order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>;
     pizzaRecipe?: boolean | Prisma.OrderItem$pizzaRecipeArgs<ExtArgs>;
     size?: boolean | Prisma.OrderItem$sizeArgs<ExtArgs>;
@@ -1361,7 +1369,7 @@ export type OrderItemSelectScalar = {
   amount?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
-  doughId?: boolean;
+  doughRecipeId?: boolean;
   orderId?: boolean;
   pizzaRecipeId?: boolean;
   sizeId?: boolean;
@@ -1375,7 +1383,7 @@ export type OrderItemOmit<
   | "amount"
   | "createdAt"
   | "updatedAt"
-  | "doughId"
+  | "doughRecipeId"
   | "orderId"
   | "pizzaRecipeId"
   | "sizeId",
@@ -1385,7 +1393,7 @@ export type OrderItemInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  dough?: boolean | Prisma.OrderItem$doughArgs<ExtArgs>;
+  doughRecipe?: boolean | Prisma.OrderItem$doughRecipeArgs<ExtArgs>;
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>;
   pizzaRecipe?: boolean | Prisma.OrderItem$pizzaRecipeArgs<ExtArgs>;
   size?: boolean | Prisma.OrderItem$sizeArgs<ExtArgs>;
@@ -1394,7 +1402,7 @@ export type OrderItemIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  dough?: boolean | Prisma.OrderItem$doughArgs<ExtArgs>;
+  doughRecipe?: boolean | Prisma.OrderItem$doughRecipeArgs<ExtArgs>;
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>;
   pizzaRecipe?: boolean | Prisma.OrderItem$pizzaRecipeArgs<ExtArgs>;
   size?: boolean | Prisma.OrderItem$sizeArgs<ExtArgs>;
@@ -1403,7 +1411,7 @@ export type OrderItemIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  dough?: boolean | Prisma.OrderItem$doughArgs<ExtArgs>;
+  doughRecipe?: boolean | Prisma.OrderItem$doughRecipeArgs<ExtArgs>;
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>;
   pizzaRecipe?: boolean | Prisma.OrderItem$pizzaRecipeArgs<ExtArgs>;
   size?: boolean | Prisma.OrderItem$sizeArgs<ExtArgs>;
@@ -1415,7 +1423,7 @@ export type $OrderItemPayload<
 > = {
   name: "OrderItem";
   objects: {
-    dough: Prisma.$DoughPayload<ExtArgs> | null;
+    doughRecipe: Prisma.$DoughRecipePayload<ExtArgs> | null;
     order: Prisma.$OrderPayload<ExtArgs>;
     pizzaRecipe: Prisma.$PizzaRecipePayload<ExtArgs> | null;
     size: Prisma.$SizePayload<ExtArgs> | null;
@@ -1426,7 +1434,7 @@ export type $OrderItemPayload<
       amount: number;
       createdAt: Date;
       updatedAt: Date;
-      doughId: string | null;
+      doughRecipeId: string | null;
       orderId: string;
       pizzaRecipeId: string | null;
       sizeId: string | null;
@@ -1980,11 +1988,11 @@ export interface Prisma__OrderItemClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise";
-  dough<T extends Prisma.OrderItem$doughArgs<ExtArgs> = {}>(
-    args?: Prisma.Subset<T, Prisma.OrderItem$doughArgs<ExtArgs>>,
-  ): Prisma.Prisma__DoughClient<
+  doughRecipe<T extends Prisma.OrderItem$doughRecipeArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.OrderItem$doughRecipeArgs<ExtArgs>>,
+  ): Prisma.Prisma__DoughRecipeClient<
     runtime.Types.Result.GetResult<
-      Prisma.$DoughPayload<ExtArgs>,
+      Prisma.$DoughRecipePayload<ExtArgs>,
       T,
       "findUniqueOrThrow",
       GlobalOmitOptions
@@ -2073,7 +2081,7 @@ export interface OrderItemFieldRefs {
   readonly amount: Prisma.FieldRef<"OrderItem", "Int">;
   readonly createdAt: Prisma.FieldRef<"OrderItem", "DateTime">;
   readonly updatedAt: Prisma.FieldRef<"OrderItem", "DateTime">;
-  readonly doughId: Prisma.FieldRef<"OrderItem", "String">;
+  readonly doughRecipeId: Prisma.FieldRef<"OrderItem", "String">;
   readonly orderId: Prisma.FieldRef<"OrderItem", "String">;
   readonly pizzaRecipeId: Prisma.FieldRef<"OrderItem", "String">;
   readonly sizeId: Prisma.FieldRef<"OrderItem", "String">;
@@ -2544,25 +2552,25 @@ export type OrderItemDeleteManyArgs<
 };
 
 /**
- * OrderItem.dough
+ * OrderItem.doughRecipe
  */
-export type OrderItem$doughArgs<
+export type OrderItem$doughRecipeArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
   /**
-   * Select specific fields to fetch from the Dough
+   * Select specific fields to fetch from the DoughRecipe
    */
-  select?: Prisma.DoughSelect<ExtArgs> | null;
+  select?: Prisma.DoughRecipeSelect<ExtArgs> | null;
   /**
-   * Omit specific fields from the Dough
+   * Omit specific fields from the DoughRecipe
    */
-  omit?: Prisma.DoughOmit<ExtArgs> | null;
+  omit?: Prisma.DoughRecipeOmit<ExtArgs> | null;
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DoughInclude<ExtArgs> | null;
-  where?: Prisma.DoughWhereInput;
+  include?: Prisma.DoughRecipeInclude<ExtArgs> | null;
+  where?: Prisma.DoughRecipeWhereInput;
 };
 
 /**

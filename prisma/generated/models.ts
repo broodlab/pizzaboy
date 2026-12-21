@@ -12,7 +12,7 @@ export type * from "./models/Order";
 export type * from "./models/OrderItem";
 export type * from "./models/Size";
 export type * from "./models/PizzaRecipe";
-export type * from "./models/Dough";
+export type * from "./models/DoughRecipe";
 export type * from "./models/RecipeItem";
 export type * from "./models/Ingredient";
 export type * from "./commonInputTypes";

@@ -3,25 +3,25 @@ import { useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
 import prisma from "~/utils/prisma.server";
 import { data, redirect } from "react-router";
-import { doughSchema } from "~/features/doughs/common/schemas";
-import { DoughForm } from "~/features/doughs/common/components/dough-form";
+import { doughRecipeSchema } from "~/features/dough-recipes/common/schemas";
+import { DoughRecipeForm } from "~/features/dough-recipes/common/components/dough-recipe-form";
 import type { EntityData } from "~/types/entities";
 import { Page, PageHeader, PageIntro, PageTitle } from "~/components/page";
 import { storeEditionSuccessNotificationInSession } from "~/utils/notifications/store-edition-success-notification-in-session.server";
 import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
-  const dough = await prisma.dough.findFirst({
+  const doughRecipe = await prisma.doughRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (dough === null) {
+  if (doughRecipe === null) {
     const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
-      entity: "dough",
+      entity: "dough recipe",
       request,
     });
-    return redirect("/doughs", {
+    return redirect("/dough-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
@@ -29,7 +29,7 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   const formData = await request.formData();
   const submission = await parseWithZod(formData, {
     async: true,
-    schema: doughSchema,
+    schema: doughRecipeSchema,
   });
 
   if (submission.status !== "success") {
@@ -39,7 +39,7 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
   if (submission.status === "success") {
     const { description, name, recipeItems } = submission.value;
 
-    await prisma.dough.update({
+    await prisma.doughRecipe.update({
       data: {
         description,
         name,
@@ -56,20 +56,20 @@ export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
     });
 
     const cookieHeaderValue = await storeEditionSuccessNotificationInSession({
-      editionPath: `/doughs/${id}/edit/`,
-      entity: "dough",
+      editionPath: `/dough-recipes/${id}/edit/`,
+      entity: "dough recipe",
       name,
       request,
     });
-    return redirect("/doughs", {
+    return redirect("/dough-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
 };
 
 export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
-  const [dough, ingredients] = await Promise.all([
-    prisma.dough.findFirst({
+  const [doughRecipe, ingredients] = await Promise.all([
+    prisma.doughRecipe.findFirst({
       select: {
         description: true,
         name: true,
@@ -93,23 +93,23 @@ export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
     }),
   ]);
 
-  if (dough === null) {
-    throw data({ entity: "dough" } satisfies EntityData, {
+  if (doughRecipe === null) {
+    throw data({ entity: "dough recipe" } satisfies EntityData, {
       status: 404,
     });
   }
 
   return {
-    dough,
+    doughRecipe,
     ingredients,
   };
 };
 
-export default function EditDough({
+export default function EditDoughRecipe({
   actionData,
-  loaderData: { dough, ingredients },
+  loaderData: { doughRecipe, ingredients },
 }: Route.ComponentProps) {
-  const { description, name, recipeItems } = dough;
+  const { description, name, recipeItems } = doughRecipe;
 
   const formConfig = useForm({
     defaultValue: {
@@ -123,17 +123,19 @@ export default function EditDough({
     },
     lastResult: actionData,
     onValidate: ({ formData }) =>
-      parseWithZod(formData, { schema: doughSchema }),
+      parseWithZod(formData, { schema: doughRecipeSchema }),
     shouldValidate: "onBlur",
   });
 
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Edit Dough</PageTitle>
-        <PageIntro>A dough is an integral part of a pizza.</PageIntro>
+        <PageTitle>Edit Dough Recipe</PageTitle>
+        <PageIntro>
+          A dough recipe is an integral part of a pizza recipe.
+        </PageIntro>
       </PageHeader>
-      <DoughForm formConfig={formConfig} ingredients={ingredients} />
+      <DoughRecipeForm formConfig={formConfig} ingredients={ingredients} />
     </Page>
   );
 }

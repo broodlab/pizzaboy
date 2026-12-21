@@ -185,7 +185,7 @@ export type UserWhereInput = {
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
-  doughs?: Prisma.DoughListRelationFilter;
+  doughRecipes?: Prisma.DoughRecipeListRelationFilter;
   ingredients?: Prisma.IngredientListRelationFilter;
   orders?: Prisma.OrderListRelationFilter;
   pizzaRecipes?: Prisma.PizzaRecipeListRelationFilter;
@@ -198,7 +198,7 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  doughs?: Prisma.DoughOrderByRelationAggregateInput;
+  doughRecipes?: Prisma.DoughRecipeOrderByRelationAggregateInput;
   ingredients?: Prisma.IngredientOrderByRelationAggregateInput;
   orders?: Prisma.OrderOrderByRelationAggregateInput;
   pizzaRecipes?: Prisma.PizzaRecipeOrderByRelationAggregateInput;
@@ -215,7 +215,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole;
     createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
-    doughs?: Prisma.DoughListRelationFilter;
+    doughRecipes?: Prisma.DoughRecipeListRelationFilter;
     ingredients?: Prisma.IngredientListRelationFilter;
     orders?: Prisma.OrderListRelationFilter;
     pizzaRecipes?: Prisma.PizzaRecipeListRelationFilter;
@@ -256,7 +256,7 @@ export type UserCreateInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeCreateNestedManyWithoutUserInput;
@@ -269,7 +269,7 @@ export type UserUncheckedCreateInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughUncheckedCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientUncheckedCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedCreateNestedManyWithoutUserInput;
@@ -282,7 +282,7 @@ export type UserUpdateInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUpdateManyWithoutUserNestedInput;
@@ -295,7 +295,7 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUncheckedUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUncheckedUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedUpdateManyWithoutUserNestedInput;
@@ -445,29 +445,29 @@ export type UserUpdateOneRequiredWithoutPizzaRecipesNestedInput = {
   >;
 };
 
-export type UserCreateNestedOneWithoutDoughsInput = {
+export type UserCreateNestedOneWithoutDoughRecipesInput = {
   create?: Prisma.XOR<
-    Prisma.UserCreateWithoutDoughsInput,
-    Prisma.UserUncheckedCreateWithoutDoughsInput
+    Prisma.UserCreateWithoutDoughRecipesInput,
+    Prisma.UserUncheckedCreateWithoutDoughRecipesInput
   >;
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDoughsInput;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDoughRecipesInput;
   connect?: Prisma.UserWhereUniqueInput;
 };
 
-export type UserUpdateOneRequiredWithoutDoughsNestedInput = {
+export type UserUpdateOneRequiredWithoutDoughRecipesNestedInput = {
   create?: Prisma.XOR<
-    Prisma.UserCreateWithoutDoughsInput,
-    Prisma.UserUncheckedCreateWithoutDoughsInput
+    Prisma.UserCreateWithoutDoughRecipesInput,
+    Prisma.UserUncheckedCreateWithoutDoughRecipesInput
   >;
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDoughsInput;
-  upsert?: Prisma.UserUpsertWithoutDoughsInput;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDoughRecipesInput;
+  upsert?: Prisma.UserUpsertWithoutDoughRecipesInput;
   connect?: Prisma.UserWhereUniqueInput;
   update?: Prisma.XOR<
     Prisma.XOR<
-      Prisma.UserUpdateToOneWithWhereWithoutDoughsInput,
-      Prisma.UserUpdateWithoutDoughsInput
+      Prisma.UserUpdateToOneWithWhereWithoutDoughRecipesInput,
+      Prisma.UserUpdateWithoutDoughRecipesInput
     >,
-    Prisma.UserUncheckedUpdateWithoutDoughsInput
+    Prisma.UserUncheckedUpdateWithoutDoughRecipesInput
   >;
 };
 
@@ -503,7 +503,7 @@ export type UserCreateWithoutOrdersInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeCreateNestedManyWithoutUserInput;
   sizes?: Prisma.SizeCreateNestedManyWithoutUserInput;
@@ -515,7 +515,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughUncheckedCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientUncheckedCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedCreateNestedManyWithoutUserInput;
   sizes?: Prisma.SizeUncheckedCreateNestedManyWithoutUserInput;
@@ -555,7 +555,7 @@ export type UserUpdateWithoutOrdersInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUpdateManyWithoutUserNestedInput;
   sizes?: Prisma.SizeUpdateManyWithoutUserNestedInput;
@@ -567,7 +567,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUncheckedUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUncheckedUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedUpdateManyWithoutUserNestedInput;
   sizes?: Prisma.SizeUncheckedUpdateManyWithoutUserNestedInput;
@@ -579,7 +579,7 @@ export type UserCreateWithoutSizesInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeCreateNestedManyWithoutUserInput;
@@ -591,7 +591,7 @@ export type UserUncheckedCreateWithoutSizesInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughUncheckedCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientUncheckedCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedCreateNestedManyWithoutUserInput;
@@ -631,7 +631,7 @@ export type UserUpdateWithoutSizesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUpdateManyWithoutUserNestedInput;
@@ -643,7 +643,7 @@ export type UserUncheckedUpdateWithoutSizesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUncheckedUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUncheckedUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedUpdateManyWithoutUserNestedInput;
@@ -655,7 +655,7 @@ export type UserCreateWithoutPizzaRecipesInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput;
   sizes?: Prisma.SizeCreateNestedManyWithoutUserInput;
@@ -667,7 +667,7 @@ export type UserUncheckedCreateWithoutPizzaRecipesInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughUncheckedCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedCreateNestedManyWithoutUserInput;
   ingredients?: Prisma.IngredientUncheckedCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput;
   sizes?: Prisma.SizeUncheckedCreateNestedManyWithoutUserInput;
@@ -707,7 +707,7 @@ export type UserUpdateWithoutPizzaRecipesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput;
   sizes?: Prisma.SizeUpdateManyWithoutUserNestedInput;
@@ -719,13 +719,13 @@ export type UserUncheckedUpdateWithoutPizzaRecipesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUncheckedUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedUpdateManyWithoutUserNestedInput;
   ingredients?: Prisma.IngredientUncheckedUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput;
   sizes?: Prisma.SizeUncheckedUpdateManyWithoutUserNestedInput;
 };
 
-export type UserCreateWithoutDoughsInput = {
+export type UserCreateWithoutDoughRecipesInput = {
   id?: string;
   name: string;
   role: $Enums.UserRole;
@@ -737,7 +737,7 @@ export type UserCreateWithoutDoughsInput = {
   sizes?: Prisma.SizeCreateNestedManyWithoutUserInput;
 };
 
-export type UserUncheckedCreateWithoutDoughsInput = {
+export type UserUncheckedCreateWithoutDoughRecipesInput = {
   id?: string;
   name: string;
   role: $Enums.UserRole;
@@ -749,35 +749,35 @@ export type UserUncheckedCreateWithoutDoughsInput = {
   sizes?: Prisma.SizeUncheckedCreateNestedManyWithoutUserInput;
 };
 
-export type UserCreateOrConnectWithoutDoughsInput = {
+export type UserCreateOrConnectWithoutDoughRecipesInput = {
   where: Prisma.UserWhereUniqueInput;
   create: Prisma.XOR<
-    Prisma.UserCreateWithoutDoughsInput,
-    Prisma.UserUncheckedCreateWithoutDoughsInput
+    Prisma.UserCreateWithoutDoughRecipesInput,
+    Prisma.UserUncheckedCreateWithoutDoughRecipesInput
   >;
 };
 
-export type UserUpsertWithoutDoughsInput = {
+export type UserUpsertWithoutDoughRecipesInput = {
   update: Prisma.XOR<
-    Prisma.UserUpdateWithoutDoughsInput,
-    Prisma.UserUncheckedUpdateWithoutDoughsInput
+    Prisma.UserUpdateWithoutDoughRecipesInput,
+    Prisma.UserUncheckedUpdateWithoutDoughRecipesInput
   >;
   create: Prisma.XOR<
-    Prisma.UserCreateWithoutDoughsInput,
-    Prisma.UserUncheckedCreateWithoutDoughsInput
+    Prisma.UserCreateWithoutDoughRecipesInput,
+    Prisma.UserUncheckedCreateWithoutDoughRecipesInput
   >;
   where?: Prisma.UserWhereInput;
 };
 
-export type UserUpdateToOneWithWhereWithoutDoughsInput = {
+export type UserUpdateToOneWithWhereWithoutDoughRecipesInput = {
   where?: Prisma.UserWhereInput;
   data: Prisma.XOR<
-    Prisma.UserUpdateWithoutDoughsInput,
-    Prisma.UserUncheckedUpdateWithoutDoughsInput
+    Prisma.UserUpdateWithoutDoughRecipesInput,
+    Prisma.UserUncheckedUpdateWithoutDoughRecipesInput
   >;
 };
 
-export type UserUpdateWithoutDoughsInput = {
+export type UserUpdateWithoutDoughRecipesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
@@ -789,7 +789,7 @@ export type UserUpdateWithoutDoughsInput = {
   sizes?: Prisma.SizeUpdateManyWithoutUserNestedInput;
 };
 
-export type UserUncheckedUpdateWithoutDoughsInput = {
+export type UserUncheckedUpdateWithoutDoughRecipesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
@@ -807,7 +807,7 @@ export type UserCreateWithoutIngredientsInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeCreateNestedManyWithoutUserInput;
   sizes?: Prisma.SizeCreateNestedManyWithoutUserInput;
@@ -819,7 +819,7 @@ export type UserUncheckedCreateWithoutIngredientsInput = {
   role: $Enums.UserRole;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  doughs?: Prisma.DoughUncheckedCreateNestedManyWithoutUserInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedCreateNestedManyWithoutUserInput;
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedCreateNestedManyWithoutUserInput;
   sizes?: Prisma.SizeUncheckedCreateNestedManyWithoutUserInput;
@@ -859,7 +859,7 @@ export type UserUpdateWithoutIngredientsInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUpdateManyWithoutUserNestedInput;
   sizes?: Prisma.SizeUpdateManyWithoutUserNestedInput;
@@ -871,7 +871,7 @@ export type UserUncheckedUpdateWithoutIngredientsInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  doughs?: Prisma.DoughUncheckedUpdateManyWithoutUserNestedInput;
+  doughRecipes?: Prisma.DoughRecipeUncheckedUpdateManyWithoutUserNestedInput;
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput;
   pizzaRecipes?: Prisma.PizzaRecipeUncheckedUpdateManyWithoutUserNestedInput;
   sizes?: Prisma.SizeUncheckedUpdateManyWithoutUserNestedInput;
@@ -882,7 +882,7 @@ export type UserUncheckedUpdateWithoutIngredientsInput = {
  */
 
 export type UserCountOutputType = {
-  doughs: number;
+  doughRecipes: number;
   ingredients: number;
   orders: number;
   pizzaRecipes: number;
@@ -893,7 +893,7 @@ export type UserCountOutputTypeSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  doughs?: boolean | UserCountOutputTypeCountDoughsArgs;
+  doughRecipes?: boolean | UserCountOutputTypeCountDoughRecipesArgs;
   ingredients?: boolean | UserCountOutputTypeCountIngredientsArgs;
   orders?: boolean | UserCountOutputTypeCountOrdersArgs;
   pizzaRecipes?: boolean | UserCountOutputTypeCountPizzaRecipesArgs;
@@ -916,11 +916,11 @@ export type UserCountOutputTypeDefaultArgs<
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountDoughsArgs<
+export type UserCountOutputTypeCountDoughRecipesArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  where?: Prisma.DoughWhereInput;
+  where?: Prisma.DoughRecipeWhereInput;
 };
 
 /**
@@ -973,7 +973,7 @@ export type UserSelect<
     role?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    doughs?: boolean | Prisma.User$doughsArgs<ExtArgs>;
+    doughRecipes?: boolean | Prisma.User$doughRecipesArgs<ExtArgs>;
     ingredients?: boolean | Prisma.User$ingredientsArgs<ExtArgs>;
     orders?: boolean | Prisma.User$ordersArgs<ExtArgs>;
     pizzaRecipes?: boolean | Prisma.User$pizzaRecipesArgs<ExtArgs>;
@@ -1030,7 +1030,7 @@ export type UserInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  doughs?: boolean | Prisma.User$doughsArgs<ExtArgs>;
+  doughRecipes?: boolean | Prisma.User$doughRecipesArgs<ExtArgs>;
   ingredients?: boolean | Prisma.User$ingredientsArgs<ExtArgs>;
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>;
   pizzaRecipes?: boolean | Prisma.User$pizzaRecipesArgs<ExtArgs>;
@@ -1052,7 +1052,7 @@ export type $UserPayload<
 > = {
   name: "User";
   objects: {
-    doughs: Prisma.$DoughPayload<ExtArgs>[];
+    doughRecipes: Prisma.$DoughRecipePayload<ExtArgs>[];
     ingredients: Prisma.$IngredientPayload<ExtArgs>[];
     orders: Prisma.$OrderPayload<ExtArgs>[];
     pizzaRecipes: Prisma.$PizzaRecipePayload<ExtArgs>[];
@@ -1615,11 +1615,11 @@ export interface Prisma__UserClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise";
-  doughs<T extends Prisma.User$doughsArgs<ExtArgs> = {}>(
-    args?: Prisma.Subset<T, Prisma.User$doughsArgs<ExtArgs>>,
+  doughRecipes<T extends Prisma.User$doughRecipesArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$doughRecipesArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
-        Prisma.$DoughPayload<ExtArgs>,
+        Prisma.$DoughRecipePayload<ExtArgs>,
         T,
         "findMany",
         GlobalOmitOptions
@@ -2152,32 +2152,33 @@ export type UserDeleteManyArgs<
 };
 
 /**
- * User.doughs
+ * User.doughRecipes
  */
-export type User$doughsArgs<
+export type User$doughRecipesArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
   /**
-   * Select specific fields to fetch from the Dough
+   * Select specific fields to fetch from the DoughRecipe
    */
-  select?: Prisma.DoughSelect<ExtArgs> | null;
+  select?: Prisma.DoughRecipeSelect<ExtArgs> | null;
   /**
-   * Omit specific fields from the Dough
+   * Omit specific fields from the DoughRecipe
    */
-  omit?: Prisma.DoughOmit<ExtArgs> | null;
+  omit?: Prisma.DoughRecipeOmit<ExtArgs> | null;
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DoughInclude<ExtArgs> | null;
-  where?: Prisma.DoughWhereInput;
+  include?: Prisma.DoughRecipeInclude<ExtArgs> | null;
+  where?: Prisma.DoughRecipeWhereInput;
   orderBy?:
-    | Prisma.DoughOrderByWithRelationInput
-    | Prisma.DoughOrderByWithRelationInput[];
-  cursor?: Prisma.DoughWhereUniqueInput;
+    | Prisma.DoughRecipeOrderByWithRelationInput
+    | Prisma.DoughRecipeOrderByWithRelationInput[];
+  cursor?: Prisma.DoughRecipeWhereUniqueInput;
   take?: number;
   skip?: number;
-  distinct?: Prisma.DoughScalarFieldEnum | Prisma.DoughScalarFieldEnum[];
+  distinct?:
+    Prisma.DoughRecipeScalarFieldEnum | Prisma.DoughRecipeScalarFieldEnum[];
 };
 
 /**

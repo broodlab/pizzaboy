@@ -432,7 +432,7 @@ export const ModelName = {
   OrderItem: "OrderItem",
   Size: "Size",
   PizzaRecipe: "PizzaRecipe",
-  Dough: "Dough",
+  DoughRecipe: "DoughRecipe",
   RecipeItem: "RecipeItem",
   Ingredient: "Ingredient",
 } as const;
@@ -462,7 +462,7 @@ export type TypeMap<
       | "orderItem"
       | "size"
       | "pizzaRecipe"
-      | "dough"
+      | "doughRecipe"
       | "recipeItem"
       | "ingredient";
     txIsolationLevel: TransactionIsolationLevel;
@@ -848,78 +848,78 @@ export type TypeMap<
         };
       };
     };
-    Dough: {
-      payload: Prisma.$DoughPayload<ExtArgs>;
-      fields: Prisma.DoughFieldRefs;
+    DoughRecipe: {
+      payload: Prisma.$DoughRecipePayload<ExtArgs>;
+      fields: Prisma.DoughRecipeFieldRefs;
       operations: {
         findUnique: {
-          args: Prisma.DoughFindUniqueArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload> | null;
+          args: Prisma.DoughRecipeFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload> | null;
         };
         findUniqueOrThrow: {
-          args: Prisma.DoughFindUniqueOrThrowArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>;
+          args: Prisma.DoughRecipeFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>;
         };
         findFirst: {
-          args: Prisma.DoughFindFirstArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload> | null;
+          args: Prisma.DoughRecipeFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload> | null;
         };
         findFirstOrThrow: {
-          args: Prisma.DoughFindFirstOrThrowArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>;
+          args: Prisma.DoughRecipeFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>;
         };
         findMany: {
-          args: Prisma.DoughFindManyArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>[];
+          args: Prisma.DoughRecipeFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>[];
         };
         create: {
-          args: Prisma.DoughCreateArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>;
+          args: Prisma.DoughRecipeCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>;
         };
         createMany: {
-          args: Prisma.DoughCreateManyArgs<ExtArgs>;
+          args: Prisma.DoughRecipeCreateManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         createManyAndReturn: {
-          args: Prisma.DoughCreateManyAndReturnArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>[];
+          args: Prisma.DoughRecipeCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>[];
         };
         delete: {
-          args: Prisma.DoughDeleteArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>;
+          args: Prisma.DoughRecipeDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>;
         };
         update: {
-          args: Prisma.DoughUpdateArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>;
+          args: Prisma.DoughRecipeUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>;
         };
         deleteMany: {
-          args: Prisma.DoughDeleteManyArgs<ExtArgs>;
+          args: Prisma.DoughRecipeDeleteManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         updateMany: {
-          args: Prisma.DoughUpdateManyArgs<ExtArgs>;
+          args: Prisma.DoughRecipeUpdateManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         updateManyAndReturn: {
-          args: Prisma.DoughUpdateManyAndReturnArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>[];
+          args: Prisma.DoughRecipeUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>[];
         };
         upsert: {
-          args: Prisma.DoughUpsertArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughPayload>;
+          args: Prisma.DoughRecipeUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoughRecipePayload>;
         };
         aggregate: {
-          args: Prisma.DoughAggregateArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.AggregateDough>;
+          args: Prisma.DoughRecipeAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDoughRecipe>;
         };
         groupBy: {
-          args: Prisma.DoughGroupByArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.DoughGroupByOutputType>[];
+          args: Prisma.DoughRecipeGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.DoughRecipeGroupByOutputType>[];
         };
         count: {
-          args: Prisma.DoughCountArgs<ExtArgs>;
+          args: Prisma.DoughRecipeCountArgs<ExtArgs>;
           result:
-            | runtime.Types.Utils.Optional<Prisma.DoughCountAggregateOutputType>
+            | runtime.Types.Utils.Optional<Prisma.DoughRecipeCountAggregateOutputType>
             | number;
         };
       };
@@ -1138,7 +1138,7 @@ export const OrderItemScalarFieldEnum = {
   amount: "amount",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
-  doughId: "doughId",
+  doughRecipeId: "doughRecipeId",
   orderId: "orderId",
   pizzaRecipeId: "pizzaRecipeId",
   sizeId: "sizeId",
@@ -1171,7 +1171,7 @@ export const PizzaRecipeScalarFieldEnum = {
 export type PizzaRecipeScalarFieldEnum =
   (typeof PizzaRecipeScalarFieldEnum)[keyof typeof PizzaRecipeScalarFieldEnum];
 
-export const DoughScalarFieldEnum = {
+export const DoughRecipeScalarFieldEnum = {
   id: "id",
   name: "name",
   description: "description",
@@ -1180,8 +1180,8 @@ export const DoughScalarFieldEnum = {
   userId: "userId",
 } as const;
 
-export type DoughScalarFieldEnum =
-  (typeof DoughScalarFieldEnum)[keyof typeof DoughScalarFieldEnum];
+export type DoughRecipeScalarFieldEnum =
+  (typeof DoughRecipeScalarFieldEnum)[keyof typeof DoughRecipeScalarFieldEnum];
 
 export const RecipeItemScalarFieldEnum = {
   id: "id",
@@ -1189,7 +1189,7 @@ export const RecipeItemScalarFieldEnum = {
   index: "index",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
-  doughId: "doughId",
+  doughRecipeId: "doughRecipeId",
   ingredientId: "ingredientId",
   pizzaRecipeId: "pizzaRecipeId",
 } as const;
@@ -1438,7 +1438,7 @@ export type GlobalOmitConfig = {
   orderItem?: Prisma.OrderItemOmit;
   size?: Prisma.SizeOmit;
   pizzaRecipe?: Prisma.PizzaRecipeOmit;
-  dough?: Prisma.DoughOmit;
+  doughRecipe?: Prisma.DoughRecipeOmit;
   recipeItem?: Prisma.RecipeItemOmit;
   ingredient?: Prisma.IngredientOmit;
 };

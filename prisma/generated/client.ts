@@ -72,10 +72,10 @@ export type Size = Prisma.SizeModel;
  */
 export type PizzaRecipe = Prisma.PizzaRecipeModel;
 /**
- * Model Dough
+ * Model DoughRecipe
  *
  */
-export type Dough = Prisma.DoughModel;
+export type DoughRecipe = Prisma.DoughRecipeModel;
 /**
  * Model RecipeItem
  *
