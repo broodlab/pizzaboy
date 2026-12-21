@@ -9,59 +9,59 @@ import { storeDeletionSuccessNotificationInSession } from "~/utils/notifications
 import { storeEntityNotFoundNotificationInSession } from "~/utils/notifications/store-entity-not-found-notification-in-session.server";
 
 export const action = async ({ params: { id }, request }: Route.ActionArgs) => {
-  const dough = await prisma.dough.findFirst({
+  const doughRecipe = await prisma.doughRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (dough === null) {
+  if (doughRecipe === null) {
     const cookieHeaderValue = await storeEntityNotFoundNotificationInSession({
-      entity: "dough",
+      entity: "dough recipe",
       request,
     });
-    return redirect("/doughs", {
+    return redirect("/dough-recipes", {
       headers: { "Set-Cookie": cookieHeaderValue },
     });
   }
 
-  await prisma.dough.delete({
+  await prisma.doughRecipe.delete({
     where: { id },
   });
 
   const cookieHeaderValue = await storeDeletionSuccessNotificationInSession({
-    entity: "dough",
-    name: dough.name,
+    entity: "dough recipe",
+    name: doughRecipe.name,
     request,
   });
-  return redirect("/doughs", {
+  return redirect("/dough-recipes", {
     headers: { "Set-Cookie": cookieHeaderValue },
   });
 };
 
 export const loader = async ({ params: { id } }: Route.LoaderArgs) => {
-  const dough = await prisma.dough.findFirst({
+  const doughRecipe = await prisma.doughRecipe.findFirst({
     select: { name: true },
     where: { id },
   });
 
-  if (dough === null) {
-    throw data({ entity: "dough" } satisfies EntityData, {
+  if (doughRecipe === null) {
+    throw data({ entity: "dough recipe" } satisfies EntityData, {
       status: 404,
     });
   }
 
-  return dough;
+  return doughRecipe;
 };
 
-export default function DeleteDough({
+export default function DeleteDoughRecipe({
   loaderData: { name },
 }: Route.ComponentProps) {
   return (
     <Page>
       <PageHeader>
-        <PageTitle>Delete Dough</PageTitle>
+        <PageTitle>Delete Dough Recipe</PageTitle>
         <PageIntro>
-          Are you sure you want to delete dough{" "}
+          Are you sure you want to delete the dough recipe{" "}
           <span className="font-bold">{name}</span>? This action cannot be
           undone.
         </PageIntro>
@@ -74,7 +74,7 @@ export default function DeleteDough({
           <Button
             nativeButton={false}
             render={
-              <Link state={{ ...backNavigationIntent }} to="/doughs">
+              <Link state={{ ...backNavigationIntent }} to="/dough-recipes">
                 Cancel
               </Link>
             }

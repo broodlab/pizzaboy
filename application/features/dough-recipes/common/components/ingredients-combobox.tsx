@@ -13,16 +13,16 @@ import {
   ComboboxList,
 } from "~/components/combobox";
 import { z } from "zod/v4";
-import type { doughSchema } from "~/features/doughs/common/schemas";
+import type { doughRecipeSchema } from "~/features/dough-recipes/common/schemas";
 
 type RecipeItemFieldMetadata = FieldMetadata<
   string,
-  z.infer<typeof doughSchema>,
+  z.infer<typeof doughRecipeSchema>,
   string[]
 >;
 
 export const IngredientsCombobox: FC<{
-  form: ReturnType<typeof useForm<z.infer<typeof doughSchema>>>[0];
+  form: ReturnType<typeof useForm<z.infer<typeof doughRecipeSchema>>>[0];
   recipeItemFieldSet: Required<{
     ingredientId: RecipeItemFieldMetadata;
     name: RecipeItemFieldMetadata;

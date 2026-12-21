@@ -6,7 +6,7 @@ import {
   getTextareaProps,
   type useForm,
 } from "@conform-to/react";
-import type { doughSchema } from "~/features/doughs/common/schemas";
+import type { doughRecipeSchema } from "~/features/dough-recipes/common/schemas";
 import type { z } from "zod/v4";
 import {
   Card,
@@ -35,14 +35,14 @@ import {
   SearchIcon,
   Trash2 as DeleteIcon,
 } from "lucide-react";
-import { IngredientsCombobox } from "~/features/doughs/common/components/ingredients-combobox";
+import { IngredientsCombobox } from "~/features/dough-recipes/common/components/ingredients-combobox";
 
-type DoughFormProps = {
-  formConfig: ReturnType<typeof useForm<z.infer<typeof doughSchema>>>;
+type DoughRecipeFormProps = {
+  formConfig: ReturnType<typeof useForm<z.infer<typeof doughRecipeSchema>>>;
   ingredients: Array<{ id: string; name: string }>;
 };
 
-export const DoughForm: FC<DoughFormProps> = ({
+export const DoughRecipeForm: FC<DoughRecipeFormProps> = ({
   formConfig: [form, fields],
   ingredients,
 }) => {
@@ -56,7 +56,7 @@ export const DoughForm: FC<DoughFormProps> = ({
           <CardHeader>
             <CardTitle>General Information</CardTitle>
             <CardDescription>
-              Use a unique name for the dough. A description is optional.
+              Use a unique name for the dough recipe. A description is optional.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -89,8 +89,8 @@ export const DoughForm: FC<DoughFormProps> = ({
           <CardHeader>
             <CardTitle>Ingredients</CardTitle>
             <CardDescription>
-              Assign ingredients to the dough. You can add as many ingredients
-              as you like.
+              Assign ingredients to the dough recipe. You can add as many
+              ingredients as you like.
             </CardDescription>
           </CardHeader>
           <CardContent>

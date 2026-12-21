@@ -15,7 +15,7 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  doughs       Dough[]
+  doughRecipes DoughRecipe[]
   ingredients  Ingredient[]
   orders       Order[]
   pizzaRecipes PizzaRecipe[]
@@ -40,8 +40,8 @@ model OrderItem {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  dough         Dough?       @relation(fields: [doughId], references: [id], onDelete: SetNull)
-  doughId       String?
+  doughRecipe   DoughRecipe? @relation(fields: [doughRecipeId], references: [id], onDelete: SetNull)
+  doughRecipeId String?
   order         Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
   orderId       String
   pizzaRecipe   PizzaRecipe? @relation(fields: [pizzaRecipeId], references: [id], onDelete: SetNull)
@@ -77,7 +77,7 @@ model PizzaRecipe {
   userId      String
 }
 
-model Dough {
+model DoughRecipe {
   id          String  @id @default(cuid())
   name        String
   description String?
@@ -99,8 +99,8 @@ model RecipeItem {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  dough         Dough?       @relation(fields: [doughId], references: [id], onDelete: Cascade)
-  doughId       String?
+  doughRecipe   DoughRecipe? @relation(fields: [doughRecipeId], references: [id], onDelete: Cascade)
+  doughRecipeId String?
   ingredient    Ingredient   @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
   ingredientId  String
   pizzaRecipe   PizzaRecipe? @relation(fields: [pizzaRecipeId], references: [id], onDelete: Cascade)

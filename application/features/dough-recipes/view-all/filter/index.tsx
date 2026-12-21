@@ -37,10 +37,12 @@ export const action = async ({ request }: Route.ActionArgs) => {
     if (name) filterSearchParams.append("name", name);
   }
 
-  return redirect(`/doughs?${filterSearchParams.toString()}`);
+  return redirect(`/dough-recipes?${filterSearchParams.toString()}`);
 };
 
-export default function FilterDoughs({ actionData }: Route.ComponentProps) {
+export default function FilterDoughRecipes({
+  actionData,
+}: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
   const [form, fields] = useForm({
     defaultValue: {
@@ -79,7 +81,7 @@ export default function FilterDoughs({ actionData }: Route.ComponentProps) {
                       <Link
                         state={{ ...backNavigationIntent }}
                         to={{
-                          pathname: "/doughs",
+                          pathname: "/dough-recipes",
                           search: searchParams.toString(),
                         }}
                       >
