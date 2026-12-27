@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
-    "db:crud": "npx prisma studio",
+    "db:crud": "npx prisma studio --url file://./prisma/data.db",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push",
     "db:seed": "npx prisma db seed",
